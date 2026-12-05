@@ -1,0 +1,43 @@
+# Muse 专用规则 - Loon 在线订阅版 (.lsr)
+# 版本: 2026-12-05 v1.1
+# 维护: Muse, 每月检查更新
+# 订阅方式 (Loon > 规则 > 右上角 + > 远程规则):
+#   https://raw.githubusercontent.com/iilatte/loon-rules/main/Muse.lsr, policy=美国时延优选, tag=Muse, enabled=true
+#   policy 换成你 Loon 里实际的代理组名, 图里 AI 那条用的是“美国时延优选”, Muse 用同一个就行。
+#   Loon 会定期自动拉这个地址, GitHub 上文件更新后, 手机和电脑都不用重新导入。
+#
+# 分流说明 - 在中国境内这样分才稳:
+#   走代理 PROXY (这个文件里的):
+#     Muse / Meta / AI 海外服务, 直连打不开, 必须走代理。
+#   走直连 DIRECT (不用放这个文件, 你 Loon 里已经有了, 保持开启):
+#     LAN - 局域网, 192.168 / 10 / 172.16, 手机 Mac 互传
+#     CN REGION - 国内网站和 App, 微信 / 支付宝 / 淘宝 / 京东 / 百度 / B站等, 直连最快, 走代理反而慢或被限
+#     iCloud / Apple - icloud.com / apple.com, 国内直连
+#   兜底 Final:
+#     选代理, 没匹配到的海外流量都走代理, 不会直连失败。
+#
+# 注意: .lsr 远程规则一个文件只对应一个策略, 所以这个文件全是走代理的,
+# 直连的规则继续用你图里那两个 LAN 和 CN REGION, 不要删, 不要改成代理。
+
+# --- Muse 主站 / App / 网页版 ---
+DOMAIN-SUFFIX,muse.ai
+DOMAIN,muse.ai
+
+# --- Meta Model API / Meta AI ---
+DOMAIN-SUFFIX,meta.ai
+DOMAIN-SUFFIX,api.meta.ai
+
+# --- Meta 主站 / Mac 下载 / 账号 ---
+DOMAIN-SUFFIX,meta.com
+DOMAIN-SUFFIX,ai.meta.com
+DOMAIN-SUFFIX,dev.meta.ai
+
+# --- Meta 账号登录 / CDN / 文件图片 ---
+DOMAIN-SUFFIX,facebook.com
+DOMAIN-SUFFIX,fbcdn.net
+DOMAIN-SUFFIX,fbsbx.com
+
+# --- Muse 连接器可能用到的 Meta 系服务 ---
+DOMAIN-SUFFIX,instagram.com
+DOMAIN-SUFFIX,whatsapp.com
+DOMAIN-SUFFIX,whatsapp.net
