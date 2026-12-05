@@ -1,16 +1,17 @@
 # Muse 专用规则 - Loon 在线订阅版 (.lsr)
-# 版本: 2026-12-05 v1.2
+# 版本: 2026-12-05 v1.3
 # 维护: Muse, 每月检查更新
 # 这个文件只列地址 / 网站, 不定走哪个节点。
-# 走日本、韩国还是美国, 由你在 Loon 里选, 订阅时 policy 填你的代理组名就行。
-# 订阅方式 (Loon > 规则 > 右上角 + > 远程规则):
-#   https://raw.githubusercontent.com/iilatte/loon-rules/main/Muse.lsr, policy=<你的代理组>, tag=Muse, enabled=true
-#   Loon 会定期自动拉这个地址, GitHub 上文件更新后, 手机和电脑都不用重新导入。
+# 走日本、韩国还是美国, 由你在 Loon 里选, 不用写在这个地址里。
+# 订阅地址, 只有这一行, 没有别的:
+#   https://raw.githubusercontent.com/iilatte/loon-rules/main/Muse.lsr
+# 在 Loon 里点规则右上角 +, 选远程规则, 粘贴上面这个地址就行,
+# 名字填 Muse, 策略那一项选你自己的代理组, Loon 会自己记下来。
+# Loon 会定期自动拉这个地址, GitHub 上文件更新后, 手机和电脑都不用重新导入。
 #
 # 建议, 仅供参考, 最后你定:
 #   美国: Muse / Meta 服务器主要在美国, 通常最顺, 建议首选
 #   日本 / 韩国: 从中国过去延迟低, 美国不稳时可作备选
-#   不建议固定写死某一个节点, 在 Loon 里换组名就能换, 不用改这个文件。
 #
 # 分流说明 - 在中国境内这样分:
 #   走代理 (这个文件里的):

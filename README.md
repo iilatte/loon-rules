@@ -3,15 +3,16 @@
 Loon 在线规则, 给 Muse 用, 手机和电脑共用一份。
 这个仓库只列地址 / 网站, 不定走哪个节点。
 
-## 订阅
+## 订阅地址
 
-Loon > 规则 > 右上角 + > 远程规则, 粘贴:
+只有这一行:
 
 ```
-https://raw.githubusercontent.com/iilatte/loon-rules/main/Muse.lsr, policy=<你的代理组>, tag=Muse, enabled=true
+https://raw.githubusercontent.com/iilatte/loon-rules/main/Muse.lsr
 ```
 
-把 `policy=` 换成你 Loon 里的代理组名, 走日本、韩国还是美国由你选。
+在 Loon 里点规则右上角 +, 选远程规则, 粘贴上面这个地址就行,
+名字填 Muse, 策略那一项选你自己的代理组。
 Loon 会定期自动拉取, 更新后不用重新导入。
 
 建议, 仅供参考:
