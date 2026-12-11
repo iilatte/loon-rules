@@ -1,7 +1,7 @@
 #!name = G7易流直连(贾维斯)
 #!desc = G7易流业务域名及附件直连,含词根兜底覆盖新子域。
 #!author = 贾维斯
-#!icon = https://i.g7e6.com.cn/favicon.ico
+#!icon = https://raw.githubusercontent.com/iilatte/loon-rules/main/icons/g7.png
 #!date = 2026-12-11 10:22
 
 [Rule]
