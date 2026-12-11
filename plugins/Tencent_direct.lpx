@@ -1,0 +1,13 @@
+#!name = 腾讯直连(贾维斯)
+#!desc = 腾讯系域名直连,广告上报域名拦截。
+#!author = 贾维斯
+#!icon = https://raw.githubusercontent.com/Orz-3/mini/master/Color/DIRECT.png
+#!date = 2026-12-11 10:59
+
+[Rule]
+DOMAIN-SUFFIX,szmg.qq.com,REJECT
+DOMAIN-SUFFIX,sdkreport.e.qq.com,REJECT
+DOMAIN-SUFFIX,qq.com,DIRECT
+DOMAIN-SUFFIX,tencent.com,DIRECT
+DOMAIN-SUFFIX,gtimg.cn,DIRECT
+DOMAIN-SUFFIX,myqcloud.com,DIRECT

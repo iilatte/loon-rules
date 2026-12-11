@@ -1,0 +1,49 @@
+#!name = 微信直连(贾维斯)
+#!desc = 微信聊天/通话媒体域名与IP段直连。
+#!author = 贾维斯
+#!icon = https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Weixin.png
+#!date = 2026-12-11 10:59
+
+[Rule]
+DOMAIN,aedns.weixin.qq.com,DIRECT
+DOMAIN,dns.weixin.qq.com,DIRECT
+DOMAIN,dns.weixin.qq.com.cn,DIRECT
+DOMAIN-SUFFIX,weixin.qq.com,DIRECT
+DOMAIN-SUFFIX,weixin.com,DIRECT
+DOMAIN-SUFFIX,wechat.com,DIRECT
+DOMAIN-SUFFIX,wx.qq.com,DIRECT
+DOMAIN-SUFFIX,qpic.cn,DIRECT
+DOMAIN-SUFFIX,wx.gtimg.com,DIRECT
+DOMAIN-SUFFIX,wx.qlogo.cn,DIRECT
+DOMAIN,wxapp.tc.qq.com,DIRECT
+DOMAIN,res.wx.qq.com,DIRECT
+IP-CIDR,39.105.254.0/24,DIRECT,no-resolve
+IP-CIDR,39.105.247.0/25,DIRECT,no-resolve
+IP-CIDR,47.113.76.128/25,DIRECT,no-resolve
+IP-CIDR,47.113.77.0/24,DIRECT,no-resolve
+IP-CIDR,47.113.78.0/24,DIRECT,no-resolve
+IP-CIDR,101.133.204.0/24,DIRECT,no-resolve
+IP-CIDR,120.201.5.0/25,DIRECT,no-resolve
+IP-CIDR,123.184.46.0/25,DIRECT,no-resolve
+IP-CIDR,61.189.2.0/25,DIRECT,no-resolve
+IP-CIDR,18.141.149.128/25,DIRECT,no-resolve
+IP-CIDR,18.180.159.0/25,DIRECT,no-resolve
+IP-CIDR,3.64.95.128/25,DIRECT,no-resolve
+IP-CIDR,3.7.25.128/25,DIRECT,no-resolve
+IP-CIDR,3.101.32.0/25,DIRECT,no-resolve
+IP-CIDR,3.127.194.0/25,DIRECT,no-resolve
+IP-CIDR,3.235.69.128/25,DIRECT,no-resolve
+IP-CIDR,15.185.155.0/25,DIRECT,no-resolve
+IP-CIDR,15.228.62.128/25,DIRECT,no-resolve
+IP-CIDR,39.102.180.0/24,DIRECT,no-resolve
+IP-CIDR,120.25.40.0/24,DIRECT,no-resolve
+IP-CIDR,8.132.46.0/24,DIRECT,no-resolve
+IP-CIDR,8.131.135.0/24,DIRECT,no-resolve
+IP-CIDR,39.102.176.0/24,DIRECT,no-resolve
+IP-CIDR,39.102.177.0/24,DIRECT,no-resolve
+IP-CIDR,39.102.178.0/24,DIRECT,no-resolve
+IP-CIDR,180.184.100.128/25,DIRECT,no-resolve
+IP-CIDR,180.184.85.0/24,DIRECT,no-resolve
+IP-CIDR,180.184.169.0/24,DIRECT,no-resolve
+IP-CIDR,180.184.133.0/24,DIRECT,no-resolve
+IP-CIDR,180.184.200.0/24,DIRECT,no-resolve
