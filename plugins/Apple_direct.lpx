@@ -1,7 +1,7 @@
 #!name = Apple直连(贾维斯)
 #!desc = Apple/iCloud/App Store/推送域名直连。不含通用CDN域名,避免境外站借道。
 #!author = 贾维斯
-#!icon = https://raw.githubusercontent.com/Orz-3/mini/master/Color/Apple.png
+#!icon = https://cdn.jsdelivr.net/gh/Orz-3/mini@master/Color/Apple.png
 #!category = 直连
 #!date = 2026-12-11 10:23
 
