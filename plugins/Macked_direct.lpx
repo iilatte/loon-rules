@@ -6,6 +6,6 @@
 #!date = 2026-12-11 11:33
 
 [Rule]
-DOMAIN-KEYWORD,macked,兜底后备策略
-DOMAIN-SUFFIX,vk.com,兜底后备策略
-DOMAIN-SUFFIX,userapi.com,兜底后备策略
+DOMAIN-KEYWORD,macked,PROXY
+DOMAIN-SUFFIX,vk.com,PROXY
+DOMAIN-SUFFIX,userapi.com,PROXY
