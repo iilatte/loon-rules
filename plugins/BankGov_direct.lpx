@@ -2,7 +2,7 @@
 #!desc = 银行/国网/银联/政务域名直连,避免代理被风控拦截。
 #!author = Jarvis
 #!icon = https://cdn.jsdelivr.net/gh/luestr/IconResource@main/App_icon/120px/UnionPay.png
-#!category = 直连
+#!tag = 直连
 #!date = 2026-12-11 10:58
 
 [Rule]

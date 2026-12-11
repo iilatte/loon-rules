@@ -2,7 +2,7 @@
 #!desc = 去掉百度唤起App跳转,点击结果直达原站。
 #!author = Jarvis
 #!icon = https://cdn.jsdelivr.net/gh/luestr/IconResource@main/App_icon/120px/Baidu.png
-#!category = 去广告
+#!tag = 去广告
 #!date = 2026-12-11 16:19
 
 [Script]

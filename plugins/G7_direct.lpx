@@ -2,7 +2,7 @@
 #!desc = G7易流业务域名及附件直连,含词根兜底覆盖新子域。
 #!author = Jarvis
 #!icon = https://static.g7cdn.com/fe-cdn/uc/favicon.ico
-#!category = 直连
+#!tag = 直连
 #!date = 2026-12-11 10:22
 
 [Rule]

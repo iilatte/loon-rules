@@ -2,7 +2,7 @@
 #!desc = Macked下载站三域名走兜底策略。
 #!author = Jarvis
 #!icon = https://icons.duckduckgo.com/ip3/macked.app.ico
-#!category = 直连
+#!tag = 直连
 #!date = 2026-12-11 11:33
 
 [Rule]

@@ -2,7 +2,7 @@
 #!desc = 支付宝与WPS/金山文档域名直连。
 #!author = Jarvis
 #!icon = https://cdn.jsdelivr.net/gh/luestr/IconResource@main/App_icon/120px/AliPay.png
-#!category = 直连
+#!tag = 直连
 #!date = 2026-12-11 10:59
 
 [Rule]
