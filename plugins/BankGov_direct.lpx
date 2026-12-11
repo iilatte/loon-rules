@@ -1,7 +1,7 @@
 #!name = 银行政务直连(贾维斯)
 #!desc = 银行/国网/银联/政务域名直连,避免代理被风控拦截。
 #!author = 贾维斯
-#!icon = https://cdn.jsdelivr.net/gh/luestr/IconResource@main/Other_icon/120px/Bank.png
+#!icon = https://cdn.jsdelivr.net/gh/luestr/IconResource@main/App_icon/120px/UnionPay.png
 #!category = 直连
 #!date = 2026-12-11 10:58
 
