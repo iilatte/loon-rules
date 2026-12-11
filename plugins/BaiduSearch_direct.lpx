@@ -1,0 +1,21 @@
+#!name = 百度搜索直达(贾维斯)
+#!desc = 拦截百度极速版唤起/下载推广页,搜索结果点击直达原站。
+#!author = 贾维斯
+#!icon = https://cdn.jsdelivr.net/gh/luestr/IconResource@main/App_icon/120px/Baidu.png
+#!category = 去广告
+#!date = 2026-12-11 16:00
+
+[Rule]
+DOMAIN,wakeup.baidu.com,REJECT
+DOMAIN,boxer.baidu.com,REJECT
+DOMAIN,miao.baidu.com,REJECT
+DOMAIN,mo.baidu.com,REJECT
+DOMAIN,dlsw.baidu.com,REJECT
+DOMAIN,appdl.baidu.com,REJECT
+
+[Rewrite]
+^https?:\/\/wakeup\.baidu\.com\/.* reject-200
+^https?:\/\/boxer\.baidu\.com\/.* reject-200
+
+[Mitm]
+hostname = wakeup.baidu.com, boxer.baidu.com
