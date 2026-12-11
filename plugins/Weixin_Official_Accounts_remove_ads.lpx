@@ -1,0 +1,11 @@
+#!name = 微信公众号去广告(贾维斯)
+#!desc = 拦截公众号文章内/信息流广告接口。只解密 mp.weixin.qq.com,不影响聊天、电话、视频、支付。需开启 MitM 并信任证书。
+#!author = 贾维斯
+#!icon = https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Weixin.png
+#!date = 2026-12-11 10:06
+
+[Rewrite]
+^https:\/\/mp\.weixin\.qq\.com\/mp\/(getappmsgad|cps_product_info|masonryfeed|relatedarticle) reject-dict
+
+[Mitm]
+hostname = mp.weixin.qq.com
