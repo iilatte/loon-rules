@@ -1,0 +1,22 @@
+#!name = 飞书直连(贾维斯)
+#!desc = 飞书/Lark 办公、会议媒体域名直连。只含飞书专属域名,不含字节通用域名,避免广告SDK借道。MitM排除在主配置。
+#!author = 贾维斯
+#!icon = https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Feishu.png
+#!date = 2026-12-11 10:22
+
+[Rule]
+DOMAIN-SUFFIX,feishu.cn,DIRECT
+DOMAIN-SUFFIX,feishu.net,DIRECT
+DOMAIN-SUFFIX,feishucdn.com,DIRECT
+DOMAIN-SUFFIX,feishuimg.com,DIRECT
+DOMAIN-SUFFIX,feishupkg.com,DIRECT
+DOMAIN-SUFFIX,feishuapp.cn,DIRECT
+DOMAIN-SUFFIX,getfeishu.cn,DIRECT
+DOMAIN-SUFFIX,feishu-3rd-party-services.com,DIRECT
+DOMAIN-SUFFIX,larkoffice.com,DIRECT
+DOMAIN-SUFFIX,larkenterprise.com,DIRECT
+DOMAIN-SUFFIX,volcvideo.com,DIRECT
+DOMAIN-SUFFIX,volcvideos.com,DIRECT
+DOMAIN-SUFFIX,rtcplus.com,DIRECT
+DOMAIN-KEYWORD,feishu,DIRECT
+DOMAIN-KEYWORD,lark,DIRECT

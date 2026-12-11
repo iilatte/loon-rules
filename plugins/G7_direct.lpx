@@ -1,0 +1,21 @@
+#!name = G7易流直连(贾维斯)
+#!desc = G7易流业务域名及附件直连,含词根兜底覆盖新子域。
+#!author = 贾维斯
+#!icon = https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Direct.png
+#!date = 2026-12-11 10:22
+
+[Rule]
+DOMAIN-SUFFIX,g7e6.com.cn,DIRECT
+DOMAIN-SUFFIX,g7.com.cn,DIRECT
+DOMAIN-SUFFIX,g7cdn.com,DIRECT
+DOMAIN-SUFFIX,huoyunren.com,DIRECT
+DOMAIN-SUFFIX,huoyunren.net,DIRECT
+DOMAIN-SUFFIX,g7.top,DIRECT
+DOMAIN-SUFFIX,chinawayltd.com,DIRECT
+DOMAIN,g7cdn-product.oss-cn-hangzhou.aliyuncs.com,DIRECT
+DOMAIN,g7s-fs.oss-cn-hangzhou.aliyuncs.com,DIRECT
+DOMAIN-KEYWORD,g7e6,DIRECT
+DOMAIN-KEYWORD,huoyunren,DIRECT
+DOMAIN-KEYWORD,g7s,DIRECT
+DOMAIN-KEYWORD,g7cdn,DIRECT
+DOMAIN-KEYWORD,chinawayltd,DIRECT
