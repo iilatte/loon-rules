@@ -19,3 +19,6 @@ DOMAIN-KEYWORD,huoyunren,DIRECT
 DOMAIN-KEYWORD,g7s,DIRECT
 DOMAIN-KEYWORD,g7cdn,DIRECT
 DOMAIN-KEYWORD,chinawayltd,DIRECT
+# 地图等国内调用(高德/百度/腾讯,腾讯已由主配置qq.com直连覆盖)
+DOMAIN-SUFFIX,amap.com,DIRECT
+DOMAIN-SUFFIX,baidu.com,DIRECT
