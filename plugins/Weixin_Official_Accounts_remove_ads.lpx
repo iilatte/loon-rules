@@ -10,3 +10,6 @@ http-response ^https?:\/\/mp\.weixin\.qq\.com\/mp\/(getappmsgad|cps_product_info
 
 [Mitm]
 hostname = mp.weixin.qq.com
+
+[Rewrite]
+^https:\/\/mp\.weixin\.qq\.com\/mp\/(?:cps_product_info|getappmsgad|jsmonitor|masonryfeed|relatedarticle|relatedsearchword) reject-dict
