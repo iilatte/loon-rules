@@ -6,8 +6,8 @@
 #!date = 2026-12-11 16:19
 
 [Script]
-http-response ^https?:\/\/(m|www)\.baidu\.com\/.* script-path=https://raw.githubusercontent.com/iilatte/loon-rules/main/scripts/baidu-fix.js, requires-body=true, tag=百度链接直达
+http-response ^https?:\/\/(m|www|baijiahao)\.baidu\.com\/.* script-path=https://raw.githubusercontent.com/iilatte/loon-rules/main/scripts/baidu-fix.js, requires-body=true, tag=百度链接直达
 http-response ^https?:\/\/(wakeup|boxer)\.baidu\.com\/.* script-path=https://raw.githubusercontent.com/iilatte/loon-rules/main/scripts/baidu-back.js, requires-body=false, tag=百度唤起返回
 
 [Mitm]
-hostname = wakeup.baidu.com, boxer.baidu.com, m.baidu.com, www.baidu.com
+hostname = wakeup.baidu.com, boxer.baidu.com, m.baidu.com, www.baidu.com, baijiahao.baidu.com
