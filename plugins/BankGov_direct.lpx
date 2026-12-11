@@ -1,0 +1,31 @@
+#!name = 银行政务直连(贾维斯)
+#!desc = 银行/国网/银联/政务域名直连,避免代理被风控拦截。
+#!author = 贾维斯
+#!icon = https://raw.githubusercontent.com/Orz-3/mini/master/Color/DIRECT.png
+#!date = 2026-12-11 10:58
+
+[Rule]
+DOMAIN-SUFFIX,bankcomm.com,DIRECT
+DOMAIN-SUFFIX,cmbchina.com,DIRECT
+DOMAIN-SUFFIX,cib.com.cn,DIRECT
+DOMAIN-SUFFIX,cmbc.com.cn,DIRECT
+DOMAIN-SUFFIX,spdb.com.cn,DIRECT
+DOMAIN-SUFFIX,icbc.com.cn,DIRECT
+DOMAIN-SUFFIX,ccb.com,DIRECT
+DOMAIN-SUFFIX,abchina.com,DIRECT
+DOMAIN-SUFFIX,boc.cn,DIRECT
+DOMAIN-SUFFIX,citicbank.com,DIRECT
+DOMAIN-SUFFIX,cebbank.com,DIRECT
+DOMAIN-SUFFIX,pingan.com,DIRECT
+DOMAIN-SUFFIX,psbc.com,DIRECT
+DOMAIN-SUFFIX,nbcb.com.cn,DIRECT
+DOMAIN-SUFFIX,hxb.com.cn,DIRECT
+DOMAIN-SUFFIX,cgbchina.com.cn,DIRECT
+DOMAIN-SUFFIX,95598.cn,DIRECT
+DOMAIN-SUFFIX,mybank.cn,DIRECT
+DOMAIN-SUFFIX,bankofbeijing.com.cn,DIRECT
+DOMAIN-SUFFIX,unionpay.com,DIRECT
+DOMAIN-SUFFIX,95516.com,DIRECT
+DOMAIN-SUFFIX,chinatax.gov.cn,DIRECT
+DOMAIN-SUFFIX,nhsa.gov.cn,DIRECT
+DOMAIN-SUFFIX,gov.cn,DIRECT
