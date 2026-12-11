@@ -1,0 +1,27 @@
+#!name = Apple直连(贾维斯)
+#!desc = Apple/iCloud/App Store/推送域名直连。不含通用CDN域名,避免境外站借道。
+#!author = 贾维斯
+#!icon = https://raw.githubusercontent.com/Orz-3/mini/master/Color/Apple.png
+#!date = 2026-12-11 10:23
+
+[Rule]
+DOMAIN-SUFFIX,apple.com,DIRECT
+DOMAIN-SUFFIX,apple.com.cn,DIRECT
+DOMAIN-SUFFIX,icloud.com,DIRECT
+DOMAIN-SUFFIX,icloud.com.cn,DIRECT
+DOMAIN-SUFFIX,me.com,DIRECT
+DOMAIN-SUFFIX,mac.com,DIRECT
+DOMAIN-SUFFIX,apple-cloudkit.com,DIRECT
+DOMAIN-SUFFIX,apple-mapkit.com,DIRECT
+DOMAIN-SUFFIX,apple-cdn.net,DIRECT
+DOMAIN-SUFFIX,apple.co,DIRECT
+DOMAIN-SUFFIX,icloud.net,DIRECT
+DOMAIN-SUFFIX,apple-dns.net,DIRECT
+DOMAIN-SUFFIX,aaplimg.com,DIRECT
+DOMAIN-SUFFIX,cdn-apple.com,DIRECT
+DOMAIN-SUFFIX,icloud-content.com,DIRECT
+DOMAIN-SUFFIX,mzstatic.com,DIRECT
+DOMAIN-SUFFIX,itunes.com,DIRECT
+DOMAIN,push.apple.com,DIRECT
+DOMAIN-SUFFIX,feedback.push.apple.com,DIRECT
+DOMAIN-SUFFIX,init-p01st.push.apple.com,DIRECT
