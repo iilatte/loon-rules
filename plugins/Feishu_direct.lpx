@@ -1,6 +1,6 @@
-#!name = 飞书直连(贾维斯)
+#!name = 飞书直连 by Jarvis
 #!desc = 飞书/Lark 办公、会议媒体域名直连。只含飞书专属域名,不含字节通用域名,避免广告SDK借道。MitM排除在主配置。
-#!author = 贾维斯
+#!author = Jarvis
 #!icon = https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/9a/01/1d/9a011d05-1992-efc4-afa5-e72674645068/app.png/512x512bb.png
 #!category = 直连
 #!date = 2026-12-11 10:22
