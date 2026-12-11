@@ -1,7 +1,7 @@
 #!name = 飞书直连(贾维斯)
 #!desc = 飞书/Lark 办公、会议媒体域名直连。只含飞书专属域名,不含字节通用域名,避免广告SDK借道。MitM排除在主配置。
 #!author = 贾维斯
-#!icon = https://cdn.jsdelivr.net/gh/iilatte/loon-rules@main/icons/feishu.png
+#!icon = https://p16-hera-overseas.larksuitecdn.com/tos-mya-i-lojyj5t9n9/c801a0760aef41dc9835bb36a61400eb.png~tplv-lojyj5t9n9-origin.image
 #!category = 直连
 #!date = 2026-12-11 10:22
 
