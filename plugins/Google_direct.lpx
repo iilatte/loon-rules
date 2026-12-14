@@ -1,0 +1,14 @@
+#!name = Google直连 by Jarvis
+#!desc = google.cn直连;Google广告/追踪域名拦截。Google/YouTube本体走Google策略远程规则,不在此表。
+#!author = Jarvis
+#!icon = https://cdn.jsdelivr.net/gh/Orz-3/mini@master/Color/Google.png
+#!tag = 直连+拦截
+#!date = 2026-12-14 15:53
+
+[Rule]
+DOMAIN-SUFFIX,google.cn,DIRECT
+DOMAIN-SUFFIX,doubleclick.net,REJECT
+DOMAIN-SUFFIX,googlesyndication.com,REJECT
+DOMAIN-SUFFIX,googleadservices.com,REJECT
+DOMAIN-SUFFIX,google-analytics.com,REJECT
+DOMAIN-SUFFIX,googletagmanager.com,REJECT

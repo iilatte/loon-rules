@@ -1,0 +1,28 @@
+#!name = 广告联盟拦截 by Jarvis
+#!desc = 穿山甲/优量汇/Sigmob/快手/百度联盟等广告SDK统一拦截一份,免MitM。主配置中置顶排在腾讯/微信/百度等直连插件之前,防直连影子压过拦截。
+#!author = Jarvis
+#!icon = https://cdn.jsdelivr.net/gh/Orz-3/mini@master/Color/Adblock.png
+#!tag = 去广告
+#!date = 2026-12-14 15:53
+
+[Rule]
+DOMAIN-SUFFIX,pangolin-sdk-toutiao.com,REJECT
+DOMAIN-SUFFIX,pangolin-sdk-toutiao-b.com,REJECT
+DOMAIN-SUFFIX,pangolin-sdk-toutiao1.com,REJECT
+DOMAIN-SUFFIX,pangolin-dsp-toutiao.com,REJECT
+DOMAIN-SUFFIX,pglstatp-toutiao.com,REJECT
+DOMAIN-SUFFIX,pangle.io,REJECT
+DOMAIN-SUFFIX,pangle.cn,REJECT
+DOMAIN-SUFFIX,oceanengine.com,REJECT
+DOMAIN-SUFFIX,sigmob.cn,REJECT
+DOMAIN-SUFFIX,mobads.baidu.com,REJECT
+DOMAIN-SUFFIX,afd.baidu.com,REJECT
+DOMAIN-SUFFIX,ad.toutiao.com,REJECT
+DOMAIN-SUFFIX,gdt.qq.com,REJECT
+DOMAIN-SUFFIX,gdtimg.com,REJECT
+DOMAIN-SUFFIX,pgdt.gtimg.cn,REJECT
+DOMAIN-SUFFIX,ad.qq.com,REJECT
+DOMAIN-SUFFIX,kuaishouzt.com,REJECT
+DOMAIN-SUFFIX,open.e.kuaishou.com,REJECT
+DOMAIN-SUFFIX,kwaiad.com,REJECT
+DOMAIN-SUFFIX,adkwai.com,REJECT

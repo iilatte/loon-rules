@@ -1,5 +1,5 @@
 #!name = 微信小程序去广告 by Jarvis
-#!desc = 小程序广告联盟补充拦截;优量汇/穿山甲/Sigmob/快手/百度联盟等通用广告SDK已收拢主配置统一一份。参考 fmz200/wool_scripts 公开规则改写。免MitM。
+#!desc = 小程序广告联盟补充拦截;优量汇/穿山甲/Sigmob/快手/百度联盟等通用广告SDK在广告联盟拦截插件统一一份。参考 fmz200/wool_scripts 公开规则改写。免MitM。
 #!author = Jarvis
 #!icon = https://cdn.jsdelivr.net/gh/luestr/IconResource@main/App_icon/120px/Weixin.png
 #!tag = 去广告
