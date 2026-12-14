@@ -1,11 +1,13 @@
 #!name = Apple直连 by Jarvis
-#!desc = Apple/iCloud/App Store/推送域名直连。不含通用CDN域名,避免境外站借道。
+#!desc = Apple/iCloud/App Store/推送域名直连,含Apple自有CDN域名;广告归因域名拦截。
 #!author = Jarvis
 #!icon = https://cdn.jsdelivr.net/gh/Orz-3/mini@master/Color/Apple.png
-#!tag = 直连
-#!date = 2026-12-11 10:23
+#!tag = 直连+拦截
+#!date = 2026-12-14 10:30
 
 [Rule]
+DOMAIN-SUFFIX,api-adservices.apple.com,REJECT
+DOMAIN-SUFFIX,iadsdk.apple.com,REJECT
 DOMAIN-SUFFIX,apple.com,DIRECT
 DOMAIN-SUFFIX,apple.com.cn,DIRECT
 DOMAIN-SUFFIX,icloud.com,DIRECT
@@ -23,6 +25,3 @@ DOMAIN-SUFFIX,cdn-apple.com,DIRECT
 DOMAIN-SUFFIX,icloud-content.com,DIRECT
 DOMAIN-SUFFIX,mzstatic.com,DIRECT
 DOMAIN-SUFFIX,itunes.com,DIRECT
-DOMAIN,push.apple.com,DIRECT
-DOMAIN-SUFFIX,feedback.push.apple.com,DIRECT
-DOMAIN-SUFFIX,init-p01st.push.apple.com,DIRECT

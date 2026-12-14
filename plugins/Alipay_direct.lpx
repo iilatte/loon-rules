@@ -1,0 +1,10 @@
+#!name = 支付宝直连 by Jarvis
+#!desc = 支付宝域名直连。
+#!author = Jarvis
+#!icon = https://cdn.jsdelivr.net/gh/luestr/IconResource@main/App_icon/120px/AliPay.png
+#!tag = 直连
+#!date = 2026-12-14 10:30
+
+[Rule]
+DOMAIN-SUFFIX,alipay.com,DIRECT
+DOMAIN-SUFFIX,alipayobjects.com,DIRECT

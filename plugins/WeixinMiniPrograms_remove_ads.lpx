@@ -1,9 +1,9 @@
 #!name = 微信小程序去广告 by Jarvis
-#!desc = 拦截小程序广告联盟SDK域名(优量汇/穿山甲/快手/百度联盟等)。参考 fmz200/wool_scripts 公开规则改写。免MitM。
+#!desc = 拦截小程序广告联盟SDK域名(优量汇/穿山甲/Sigmob/快手/百度联盟等)。参考 fmz200/wool_scripts 公开规则改写。免MitM。
 #!author = Jarvis
 #!icon = https://cdn.jsdelivr.net/gh/luestr/IconResource@main/App_icon/120px/Weixin.png
 #!tag = 去广告
-#!date = 2026-12-11 10:57
+#!date = 2026-12-14 10:30
 
 [Rule]
 DOMAIN-SUFFIX,gdt.qq.com,REJECT
@@ -12,8 +12,12 @@ DOMAIN-SUFFIX,pgdt.gtimg.cn,REJECT
 DOMAIN-SUFFIX,ad.qq.com,REJECT
 DOMAIN-SUFFIX,pangolin-sdk-toutiao.com,REJECT
 DOMAIN-SUFFIX,pangolin-sdk-toutiao-b.com,REJECT
+DOMAIN-SUFFIX,pangolin-sdk-toutiao1.com,REJECT
+DOMAIN-SUFFIX,pangolin-dsp-toutiao.com,REJECT
 DOMAIN-SUFFIX,pglstatp-toutiao.com,REJECT
 DOMAIN-SUFFIX,pangle.io,REJECT
+DOMAIN-SUFFIX,pangle.cn,REJECT
+DOMAIN-SUFFIX,oceanengine.com,REJECT
 DOMAIN-SUFFIX,ad.toutiao.com,REJECT
 DOMAIN-SUFFIX,kuaishouzt.com,REJECT
 DOMAIN-SUFFIX,open.e.kuaishou.com,REJECT
@@ -21,8 +25,6 @@ DOMAIN-SUFFIX,kwaiad.com,REJECT
 DOMAIN-SUFFIX,adkwai.com,REJECT
 DOMAIN-SUFFIX,mobads.baidu.com,REJECT
 DOMAIN-SUFFIX,afd.baidu.com,REJECT
-DOMAIN-SUFFIX,adservice.sigmob.cn,REJECT
+DOMAIN-SUFFIX,sigmob.cn,REJECT
 DOMAIN-SUFFIX,adx-cn.anythinktech.com,REJECT
 DOMAIN-SUFFIX,sdk.1rtb.net,REJECT
-DOMAIN-SUFFIX,adsmind.gdtimg.com,REJECT
-DOMAIN-SUFFIX,mi.gdt.qq.com,REJECT

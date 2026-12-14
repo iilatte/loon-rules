@@ -1,32 +1,16 @@
 # loon-rules
 
-Loon 在线规则, 给 Muse 用, 手机和电脑共用一份。
-这个仓库只列地址 / 网站, 不定走哪个节点。
+Loon 在线规则与自制插件,手机和电脑共用一份配置。国内直连,Muse/境外走代理,新加坡为主。
+更新: 2026-12-14 10:30
 
-## 订阅地址
+## 远程规则
+- `Muse.lsr` - Muse/Meta 系域名,绑定 Muse策略
+- `Google.lsr` - Google/YouTube 域名,绑定 Google策略(广告域名不在表内,主配置拦截)
 
-只有这一行:
+## 自制插件(plugins/)
+Apple直连、支付宝直连、WPS直连、百度搜索直达、银行政务直连、酷安去广告、飞书直连、G7易流直连、Macked下载站、汽水音乐去广告(基于可莉版,删TNC改写防误伤抖音)、腾讯直连、微信小程序去广告、微信直连。均为「xxx by Jarvis」,在主配置里订阅添加,更新全部插件即可拉新版。
 
-```
-https://raw.githubusercontent.com/iilatte/loon-rules/main/Muse.lsr
-```
+## 脚本(scripts/)
+- `baidu-fix.js` / `baidu-back.js` - 百度搜索直达插件引用
 
-在 Loon 里点规则右上角 +, 选远程规则, 粘贴上面这个地址就行,
-名字填 Muse, 策略那一项选你自己的代理组。
-Loon 会定期自动拉取, 更新后不用重新导入。
-
-建议, 仅供参考:
-- 美国: Muse / Meta 服务器主要在美国, 通常最顺, 建议首选
-- 日本 / 韩国: 从中国过去延迟低, 美国不稳时可作备选
-
-## 分流
-
-在中国境内:
-
-- 走代理: Muse.lsr 里的 muse.ai / meta.ai / meta.com / facebook.com / fbcdn.net 等, 海外服务, 直连打不开
-- 走直连: LAN, CN REGION (Loon 里已有的两个, 保持开启), 局域网 + 国内 App, 直连最快
-- 兜底 Final: 代理, 没匹配到的海外流量走代理, 不直连失败
-
-## 文件
-
-- `Muse.lsr` - Muse 专用, 全是走代理的域名
+主配置不在本仓库(私有托管,含订阅与证书,勿外发)。
