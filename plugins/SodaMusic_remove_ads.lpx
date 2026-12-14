@@ -1,12 +1,12 @@
 #!name=汽水音乐去广告 by Jarvis
 #!desc=基于可莉版(上游date 2026-10-02,2026-12-14查上游原文被反爬拦未取到,本地改动:删TNC改写防误伤抖音调度/识别图片、补MitM名单、jq类型守卫、去重合并、兼容无query)。移除开屏/弹窗/播放器推广等。脚本仍拉可莉远程JS。
-#!openUrl=https://apps.apple.com/app/id1605585211
+#!openUrl=https://apps.apple.com/cn/app/id1605585211
 #!author=Jarvis(基于可莉版)
 #!tag=去广告
 #!loon_version=3.5.1(998)
 #!homepage=https://hub.kelee.one
 #!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/SodaMusic.png
-#!date=2026-12-14 10:30
+#!date=2026-12-14 10:55
 
 [Rewrite]
 request if ${url} ~= /^https:\/\/(beta-luna\.douyin|api5-lq\.qishui)\.com\/luna\/commerce\/upsells_config(\?|$)/i then reject_dict(200)
@@ -15,10 +15,10 @@ request if ${url} ~= /^https:\/\/webcast-open\.douyin\.com\/webcast\/openapi\/fe
 request if ${url} ~= /^https:\/\/(beta-luna\.douyin|api5-lq\.qishui)\.com\/luna\/treasure\/entrance\/config(\?|$)/i then reject_dict(200)
 response if ${url} ~= /^https:\/\/(beta-luna\.douyin|api5-lq\.qishui)\.com\/luna\/me(\?|$)/i then response.json.delete("reward_ad_banner")
 request if ${url} ~= /^https:\/\/(beta-luna\.douyin|api5-lq\.qishui)\.com\/luna\/activities(\?|$)/i then reject_dict(200)
-response if ${url} ~= /^https:\/\/(beta-luna\.douyin|api5-lq\.qishui)\.com\/luna\/feed\/song-tab(\?|$)/i then response.json.jq("if has(\"items\") and (.items|type)==\"array\" then del(.items[] | select(.type == \"video_track_mix\")) else . end")
-response if ${url} ~= /^https:\/\/(beta-luna\.douyin|api5-lq\.qishui)\.com\/luna\/card(\?|$)/i then response.json.jq("del(.preview_guide) | if has(\"card_items\") and (.card_items|type)==\"array\" then del(.card_items[] | select(has(\"priority_display\"))) else . end")
+response if ${url} ~= /^https:\/\/(beta-luna\.douyin|api5-lq\.qishui)\.com\/luna\/feed\/song-tab(\?|$)/i then response.json.jq("if has(\"items\") and (.items|type)==\"array\" then del(.items[] | select(type==\"object\" and .type == \"video_track_mix\")) else . end")
+response if ${url} ~= /^https:\/\/(beta-luna\.douyin|api5-lq\.qishui)\.com\/luna\/card(\?|$)/i then response.json.jq("del(.preview_guide) | if has(\"card_items\") and (.card_items|type)==\"array\" then del(.card_items[] | select(type==\"object\" and has(\"priority_display\"))) else . end")
 request if ${url} ~= /^https:\/\/(beta-luna\.douyin|api5-lq\.qishui)\.com\/luna\/media_ads(\?|$)/i then reject_dict(200)
-response if ${url} ~= /^https:\/\/(beta-luna\.douyin|api5-lq\.qishui)\.com\/luna\/more-panel(\?|$)/i then response.json.jq("if has(\"blocks\") and (.blocks|type)==\"array\" then .blocks |= map(select(.type != \"related_video\")) else . end")
+response if ${url} ~= /^https:\/\/(beta-luna\.douyin|api5-lq\.qishui)\.com\/luna\/more-panel(\?|$)/i then response.json.jq("if has(\"blocks\") and (.blocks|type)==\"array\" then .blocks |= map(select((type!=\"object\") or (.type != \"related_video\"))) else . end")
 request if ${url} ~= /^https:\/\/(beta-luna\.douyin|api5-lq\.qishui)\.com\/luna\/commerce\/upsells(\?|$)/i then reject_dict(200)
 request if ${url} ~= /^https:\/\/(beta-luna\.douyin|api5-lq\.qishui)\.com\/luna\/commerce\/v2\/commerce_info(\?|$)/i then reject_dict(200)
 request if ${url} ~= /^https:\/\/(beta-luna\.douyin|api5-lq\.qishui)\.com\/luna\/listen-video\/reminder(\?|$)/i then reject_dict(200)

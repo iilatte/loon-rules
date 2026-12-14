@@ -1,1 +1,1 @@
-$done({response:{status:200,headers:{"Content-Type":"text/html; charset=utf-8"},body:"<script>if(history.length>1){history.back()}else{location.replace('https://m.baidu.com/')}</script>"}});
+let u=($request&&$request.url)||"";if(!/^https?:\/\/(wakeup|boxer)\.baidu\.com\//i.test(u)){$done({});}else{$done({response:{status:200,headers:{"Content-Type":"text/html; charset=utf-8"},body:"<script>if(history.length>1){history.back()}else{location.replace('https://m.baidu.com/')}</script>"}});}

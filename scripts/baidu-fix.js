@@ -1,6 +1,6 @@
 let body=$response.body||"";
 let ct=(($response.headers||{})["Content-Type"]||($response.headers||{})["content-type"]||"");
-if(ct && !/text\/html/i.test(ct)){$done({});}
+if(!ct || !/text\/html/i.test(ct)){$done({});}
 else{
 let host=($request&&$request.url||"").replace(/^https?:\/\//,"").split("/")[0];
 let inBaijiahao=/^baijiahao\.baidu\.com$/i.test(host);

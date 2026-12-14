@@ -3,14 +3,11 @@
 #!author = Jarvis
 #!icon = https://cdn.jsdelivr.net/gh/luestr/IconResource@main/App_icon/120px/QQ.png
 #!tag = 直连+拦截
-#!date = 2026-12-14 10:30
+#!date = 2026-12-14 10:55
 
 [Rule]
 DOMAIN-SUFFIX,szmg.qq.com,REJECT
 DOMAIN-SUFFIX,sdkreport.e.qq.com,REJECT
-DOMAIN-SUFFIX,gdt.qq.com,REJECT
-DOMAIN-SUFFIX,ad.qq.com,REJECT
-DOMAIN-SUFFIX,pgdt.gtimg.cn,REJECT
 DOMAIN-SUFFIX,qq.com,DIRECT
 DOMAIN-SUFFIX,tencent.com,DIRECT
 DOMAIN-SUFFIX,gtimg.cn,DIRECT

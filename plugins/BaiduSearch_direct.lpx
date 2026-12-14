@@ -3,11 +3,9 @@
 #!author = Jarvis
 #!icon = https://cdn.jsdelivr.net/gh/luestr/IconResource@main/App_icon/120px/Baidu.png
 #!tag = 搜索直达
-#!date = 2026-12-14 10:30
+#!date = 2026-12-14 10:55
 
 [Rule]
-DOMAIN-SUFFIX,mobads.baidu.com,REJECT
-DOMAIN-SUFFIX,afd.baidu.com,REJECT
 DOMAIN,m.baidu.com,DIRECT
 DOMAIN,www.baidu.com,DIRECT
 DOMAIN,baijiahao.baidu.com,DIRECT

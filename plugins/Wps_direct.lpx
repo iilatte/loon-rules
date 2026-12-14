@@ -3,7 +3,7 @@
 #!author = Jarvis
 #!icon = https://cdn.jsdelivr.net/gh/luestr/IconResource@main/App_icon/120px/WPS.png
 #!tag = 直连
-#!date = 2026-12-14 10:30
+#!date = 2026-12-14 10:55
 
 [Rule]
 DOMAIN-SUFFIX,wps.cn,DIRECT

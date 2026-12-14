@@ -3,10 +3,10 @@
 #!author = Jarvis
 #!icon = https://cdn.jsdelivr.net/gh/luestr/IconResource@main/App_icon/120px/Weixin.png
 #!tag = 直连
-#!date = 2026-12-14 10:30
+#!date = 2026-12-14 10:55
 
 [Rule]
-DOMAIN,dns.weixin.qq.com.cn,DIRECT
+DOMAIN,dns.weixin.qq.com,DIRECT
 DOMAIN-SUFFIX,weixin.qq.com,DIRECT
 DOMAIN-SUFFIX,weixin.com,DIRECT
 DOMAIN-SUFFIX,wechat.com,DIRECT
@@ -38,13 +38,11 @@ IP-CIDR,120.25.40.0/24,DIRECT,no-resolve
 IP-CIDR,8.132.46.0/24,DIRECT,no-resolve
 IP-CIDR,8.131.135.0/24,DIRECT,no-resolve
 IP-CIDR,39.102.176.0/23,DIRECT,no-resolve
-IP-CIDR,39.102.178.0/24,DIRECT,no-resolve
 IP-CIDR,180.184.100.128/25,DIRECT,no-resolve
 IP-CIDR,180.184.85.0/24,DIRECT,no-resolve
 IP-CIDR,180.184.169.0/24,DIRECT,no-resolve
 IP-CIDR,180.184.133.0/24,DIRECT,no-resolve
 IP-CIDR,180.184.200.0/24,DIRECT,no-resolve
-DOMAIN-SUFFIX,pgdt.gtimg.cn,REJECT
 DOMAIN-SUFFIX,gtimg.cn,DIRECT
 DOMAIN-SUFFIX,tc.qq.com,DIRECT
 DOMAIN-SUFFIX,servicewechat.com,DIRECT

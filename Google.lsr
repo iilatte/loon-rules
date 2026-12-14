@@ -1,5 +1,5 @@
 # Google 专用规则 - Loon 在线订阅版 (.lsr)
-# 版本: 2026-12-14 10:30 v1.1
+# 版本: 2026-12-14 10:55 v1.2
 # 维护: Jarvis;策略在主配置订阅行绑定(Google策略,新加坡为主)。
 # 广告/追踪域名不在此表(主配置REJECT);google.cn直连不在此表。
 DOMAIN-SUFFIX,google.com
@@ -27,3 +27,13 @@ DOMAIN-SUFFIX,android.com
 DOMAIN-SUFFIX,g.co
 DOMAIN-SUFFIX,chromium.org
 DOMAIN-SUFFIX,google.dev
+DOMAIN-SUFFIX,google.co.nz
+DOMAIN-SUFFIX,google.com.br
+DOMAIN-SUFFIX,google.co.in
+DOMAIN-SUFFIX,google.es
+DOMAIN-SUFFIX,google.it
+DOMAIN-SUFFIX,google.nl
+DOMAIN-SUFFIX,google.com.mx
+DOMAIN-SUFFIX,google.co.kr
+DOMAIN-SUFFIX,google.com.ar
+DOMAIN-SUFFIX,google.cl

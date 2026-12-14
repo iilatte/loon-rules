@@ -3,7 +3,7 @@
 #!author = Jarvis
 #!icon = https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/9a/01/1d/9a011d05-1992-efc4-afa5-e72674645068/app.png/512x512bb.png
 #!tag = 直连
-#!date = 2026-12-14 10:30
+#!date = 2026-12-14 10:55
 
 [Rule]
 DOMAIN-SUFFIX,feishu.cn,DIRECT
