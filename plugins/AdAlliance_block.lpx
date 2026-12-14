@@ -1,5 +1,5 @@
 #!name = 广告联盟拦截 by Jarvis
-#!desc = 穿山甲/优量汇/Sigmob/快手/百度联盟等广告SDK统一拦截一份,免MitM。主配置中排在可莉三置顶之后、腾讯/微信/百度等直连插件之前,防直连影子压过拦截。
+#!desc = 穿山甲/优量汇/Sigmob/快手/百度联盟等广告SDK统一拦截一份,免MitM。主配置中不置顶、按首字母排序,仍在腾讯/微信等直连插件之前,防直连影子压过拦截。
 #!author = Jarvis
 #!icon = https://cdn.jsdelivr.net/gh/Orz-3/mini@master/Color/Adblock.png
 #!tag = 去广告
