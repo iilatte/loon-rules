@@ -1,0 +1,14 @@
+#!name = Google广告拦截 by Jarvis
+#!desc = Google广告/追踪域名拦截;google.cn为国内域名保留直连(走代理反而慢且无必要)。Google/YouTube本体走Google策略远程规则,不在此表,不是谷歌全直连。
+#!author = Jarvis
+#!icon = https://cdn.jsdelivr.net/gh/Orz-3/mini@master/Color/Google.png
+#!tag = 去广告
+#!date = 2026-12-14 15:53
+
+[Rule]
+DOMAIN-SUFFIX,google.cn,DIRECT
+DOMAIN-SUFFIX,doubleclick.net,REJECT
+DOMAIN-SUFFIX,googlesyndication.com,REJECT
+DOMAIN-SUFFIX,googleadservices.com,REJECT
+DOMAIN-SUFFIX,google-analytics.com,REJECT
+DOMAIN-SUFFIX,googletagmanager.com,REJECT
