@@ -3,7 +3,8 @@
 #!author = Jarvis
 #!icon = https://cdn.jsdelivr.net/gh/luestr/IconResource@main/App_icon/120px/Baidu.png
 #!tag = 搜索直达
-#!date = 2026-12-14 10:55
+#!loon_version = 3.5.1(983)
+#!date = 2026-12-15 12:00
 
 [Rule]
 DOMAIN,m.baidu.com,DIRECT
@@ -13,8 +14,8 @@ DOMAIN,wakeup.baidu.com,DIRECT
 DOMAIN,boxer.baidu.com,DIRECT
 
 [Script]
-http-response ^https?:\/\/(m|www|baijiahao)\.baidu\.com\/.* script-path=https://raw.githubusercontent.com/iilatte/loon-rules/main/scripts/baidu-fix.js, requires-body=true, timeout=10, tag=百度链接直达
-http-response ^https?:\/\/(wakeup|boxer)\.baidu\.com\/.* script-path=https://raw.githubusercontent.com/iilatte/loon-rules/main/scripts/baidu-back.js, requires-body=false, timeout=10, tag=百度唤起返回
+response if ${url} ~= /^https?:\/\/(m|www|baijiahao)\.baidu\.com\/.*/i then script("https://raw.githubusercontent.com/iilatte/loon-rules/main/scripts/baidu-fix.js") with tag="百度链接直达", timeout=10, requires_body=true
+response if ${url} ~= /^https?:\/\/(wakeup|boxer)\.baidu\.com\/.*/i then script("https://raw.githubusercontent.com/iilatte/loon-rules/main/scripts/baidu-back.js") with tag="百度唤起返回", timeout=10, requires_body=false
 
 [MitM]
 hostname = wakeup.baidu.com, boxer.baidu.com, m.baidu.com, www.baidu.com, baijiahao.baidu.com
