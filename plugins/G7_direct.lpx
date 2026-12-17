@@ -1,14 +1,15 @@
 #!name = G7易流直连 by Jarvis
-#!desc = G7易流业务域名及附件直连,含高德地图调用域名(主配置中高德去广告插件排在本插件之前,防影子)。百度搜索直连已拆到百度插件,不再夹带baidu.com整站。
+#!desc = G7易流业务域名及附件直连,含AI平台ai.huoyunren.com(全图监控,静态资源static.g7cdn.com,地图AutoNavi/amap)与高德地图调用域名(主配置中高德去广告插件排在本插件之前,防影子)。huoyunren.com整域后缀直连覆盖全部子域名。百度搜索直连已拆到百度插件,不再夹带baidu.com整站。
 #!author = Jarvis
 #!icon = https://static.g7cdn.com/fe-cdn/uc/favicon.ico
 #!tag = 直连
-#!date = 2026-12-14 10:55
+#!date = 2026-12-17 21:35
 
 [Rule]
 DOMAIN-SUFFIX,g7e6.com.cn,DIRECT
 DOMAIN-SUFFIX,g7.com.cn,DIRECT
 DOMAIN-SUFFIX,g7cdn.com,DIRECT
+DOMAIN,ai.huoyunren.com,DIRECT
 DOMAIN-SUFFIX,huoyunren.com,DIRECT
 DOMAIN-SUFFIX,huoyunren.net,DIRECT
 DOMAIN-SUFFIX,g7.top,DIRECT
