@@ -1,9 +1,9 @@
 #!name = 腾讯直连 by Jarvis
-#!desc = 腾讯系域名整站直连(qq.com/tencent.com/gtimg.cn/myqcloud.com),广告域名在直连之前拦截。
+#!desc = 腾讯系域名整站直连(qq.com/tencent.com/gtimg.cn/myqcloud.com),广告域名在直连之前拦截。取舍:qq.com/gtimg.cn整站保留(QQ/微信图片与业务域太散,收窄易误伤),myqcloud.com整站保留(腾讯云COS业务附件);MitM不排除qq/gtimg为知情保留。
 #!author = Jarvis
 #!icon = https://cdn.jsdelivr.net/gh/luestr/IconResource@main/App_icon/120px/QQ.png
 #!tag = 直连+拦截
-#!date = 2026-12-14 10:55
+#!date = 2026-12-17 21:40
 
 [Rule]
 DOMAIN-SUFFIX,szmg.qq.com,REJECT

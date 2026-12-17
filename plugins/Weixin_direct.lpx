@@ -1,9 +1,9 @@
 #!name = 微信直连 by Jarvis
-#!desc = 微信聊天/通话媒体域名与IP段直连。
+#!desc = 微信聊天/通话媒体域名与IP段直连。IP段含云厂商段易漂移,定期日志复核(上次2026-12-17)。
 #!author = Jarvis
 #!icon = https://cdn.jsdelivr.net/gh/luestr/IconResource@main/App_icon/120px/Weixin.png
 #!tag = 直连
-#!date = 2026-12-14 10:55
+#!date = 2026-12-17 21:40
 
 [Rule]
 DOMAIN,dns.weixin.qq.com,DIRECT

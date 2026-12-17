@@ -1,11 +1,13 @@
 #!name = WPS直连 by Jarvis
-#!desc = WPS/金山文档域名直连。
+#!desc = WPS/金山文档域名直连,含wps.com/kingsoft.com。
 #!author = Jarvis
 #!icon = https://cdn.jsdelivr.net/gh/luestr/IconResource@main/App_icon/120px/WPS.png
 #!tag = 直连
-#!date = 2026-12-14 10:55
+#!date = 2026-12-17 21:40
 
 [Rule]
 DOMAIN-SUFFIX,wps.cn,DIRECT
 DOMAIN-SUFFIX,kdocs.cn,DIRECT
 DOMAIN-SUFFIX,wpscdn.com,DIRECT
+DOMAIN-SUFFIX,wps.com,DIRECT
+DOMAIN-SUFFIX,kingsoft.com,DIRECT

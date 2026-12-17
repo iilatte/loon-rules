@@ -1,9 +1,9 @@
 #!name = 银行政务直连 by Jarvis
-#!desc = 银行/国网/银联/政务/12306域名直连,避免代理被风控拦截。pingan.com为平安整站(含保险证券)。
+#!desc = 银行/国网/银联/政务/12306域名直连,避免代理被风控拦截。取舍:pingan.com平安整站(含保险证券)、gov.cn政务整站保留直连,防代理风控,代价是整站不走代理。
 #!author = Jarvis
 #!icon = https://cdn.jsdelivr.net/gh/luestr/IconResource@main/App_icon/120px/UnionPay.png
 #!tag = 直连
-#!date = 2026-12-14 10:55
+#!date = 2026-12-17 21:40
 
 [Rule]
 DOMAIN-SUFFIX,bankcomm.com,DIRECT

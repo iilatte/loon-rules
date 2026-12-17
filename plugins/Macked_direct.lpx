@@ -1,9 +1,9 @@
 #!name = Macked下载站 by Jarvis
-#!desc = Macked下载站三域名走兜底代理(非直连,文件名direct为历史命名)。下载慢/报错时临时全局代理切美国。
+#!desc = Macked下载站三域名走兜底代理(非直连,文件名direct为历史命名)。下载慢/报错时临时全局代理切美国。取舍:vk.com/userapi.com整站走代理(下载文件托管域),VK本身也走代理。
 #!author = Jarvis
 #!icon = https://icons.duckduckgo.com/ip3/macked.app.ico
 #!tag = 代理
-#!date = 2026-12-14 10:55
+#!date = 2026-12-17 21:40
 
 [Rule]
 DOMAIN-SUFFIX,macked.app,PROXY

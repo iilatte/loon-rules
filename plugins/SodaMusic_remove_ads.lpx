@@ -1,12 +1,12 @@
 #!name=汽水音乐去广告 by Jarvis
-#!desc=基于可莉版(上游date 2026-10-02,2026-12-14查上游原文被反爬拦未取到,本地改动:删TNC改写防误伤抖音调度/识别图片、补MitM名单、jq类型守卫、去重合并、兼容无query)。移除开屏/弹窗/播放器推广等。脚本仍拉可莉远程JS。
+#!desc=基于可莉版(上游date 2026-10-02,2026-12-14查上游原文被反爬拦未取到,本地改动:删TNC改写防误伤抖音调度/识别图片、补MitM名单、jq类型守卫、去重合并、兼容无query)。移除开屏/弹窗/播放器推广等。脚本仍拉可莉远程JS(浮动引用,已验证2026-12-17;TNC分叉待真机判断不盲合并)。
 #!openUrl=https://apps.apple.com/cn/app/id1605585211
 #!author=Jarvis(基于可莉版)
 #!tag=去广告
 #!loon_version=3.5.1(998)
 #!homepage=https://hub.kelee.one
 #!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/SodaMusic.png
-#!date=2026-12-14 10:55
+#!date=2026-12-17 21:40
 
 [Rewrite]
 request if ${url} ~= /^https:\/\/(beta-luna\.douyin|api5-lq\.qishui)\.com\/luna\/commerce\/upsells_config(\?|$)/i then reject_dict(200)

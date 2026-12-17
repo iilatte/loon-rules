@@ -1,9 +1,9 @@
 #!name = Apple直连 by Jarvis
-#!desc = Apple/iCloud/App Store/推送域名直连,含Apple自有CDN域名;广告归因域名拦截。
+#!desc = Apple/iCloud/App Store/推送域名直连,含Apple自有CDN域名;广告归因域名拦截。中国区iCloud等9域已补主配置MitM排除(2026-12-17)。
 #!author = Jarvis
 #!icon = https://cdn.jsdelivr.net/gh/Orz-3/mini@master/Color/Apple.png
 #!tag = 直连+拦截
-#!date = 2026-12-14 15:20
+#!date = 2026-12-17 21:40
 
 [Rule]
 DOMAIN-SUFFIX,api-adservices.apple.com,REJECT
