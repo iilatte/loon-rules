@@ -26,3 +26,10 @@ DOMAIN-SUFFIX,kuaishouzt.com,REJECT
 DOMAIN-SUFFIX,open.e.kuaishou.com,REJECT
 DOMAIN-SUFFIX,kwaiad.com,REJECT
 DOMAIN-SUFFIX,adkwai.com,REJECT
+
+[Rewrite]
+# 什么值得买开屏:自有启动广告配置接口,不依赖可莉插件缓存
+request if ${url} ~= /^https:\/\/app-api\.smzdm\.com\/util\/loading([/?]|$)/i then reject_dict(200)
+
+[MitM]
+hostname = app-api.smzdm.com

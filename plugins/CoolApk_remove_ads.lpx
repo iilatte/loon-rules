@@ -4,7 +4,7 @@
 #!icon = https://cdn.jsdelivr.net/gh/luestr/IconResource@main/App_icon/120px/CoolApk.png
 #!tag = 去广告
 #!loon_version = 3.5.1(983)
-#!date = 2026-12-17 21:40
+#!date = 2026-12-20 02:40
 
 [Rule]
 # 广告SDK域名拦截在广告联盟拦截 by Jarvis 插件统一一份,本插件只做内容过滤
@@ -15,6 +15,8 @@ response if ${url} ~= /^https:\/\/api\.coolapk\.com\/v6\/page\/dataList([/?]|$)/
 response if ${url} ~= /^https:\/\/api\.coolapk\.com\/v6\/main\/indexV8([/?]|$)/i then response.json.jq(`if (.data|type)=="array" then .data |= map(select((type!="object") or ((.entityTemplate? != "sponsorCard") and (((.entityId? // 0) as $id | [8639,29349,33006,32557] | index($id) | not)) and (((.title? // "")|tostring|contains("值得买")|not)) and (((.title? // "")|tostring|contains("红包")|not))))) else . end`)
 response if ${url} ~= /^https:\/\/api\.coolapk\.com\/v6\/feed\/detail(\?|$)/i then response.json.jq(`if (.data|type)=="object" then .data.detailSponsorCard = [] | .data.include_goods = [] | .data.include_goods_ids = [] | (if (.data.hotReplyRows|type)=="array" then .data.hotReplyRows |= map(select(.id?)) else . end) | (if (.data.topReplyRows|type)=="array" then .data.topReplyRows |= map(select(.id?)) else . end) else . end`)
 request if ${url} ~= /^https:\/\/api\.coolapk\.com\/v6\/search\?([^#]*&)?type=hotSearch(&|$)/i then reject_dict(200)
+
+response if ${url} ~= /^https:\/\/api\.coolapk\.com\/v6\/main\/init([/?]|$)/i then response.json.jq(`if (.data|type)=="array" then .data |= map(select((type!="object") or (.entityId? != 945))) else . end`)
 
 [MitM]
 hostname = api.coolapk.com
