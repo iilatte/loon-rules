@@ -1,31 +1,80 @@
 #!name = 国内内容直连 by Jarvis
-#!desc = 国内常用App非广告内容直连保底(2026-12-20 v3.6补拼多多百亿补贴UI域yangkeduo/pinduoduo/pddugc整域直连;本插件排最后,广告层先拦防影子,UI/价格/图片不落代理)。
+#!desc = 国内常用App全部非广告内容直连保底(2026-12-20 v3.7全量补齐:电商/社交视频/生活出行常用App主域+CDN整域直连;本插件排最后,广告层先拦防影子,图片视频价格UI接口不落代理)。
 #!author = Jarvis
 #!tag = 直连
-#!date = 2026-12-20 02:20
+#!date = 2026-12-20 02:25
 
 [Rule]
-# 电商:拼多多(图片+价格接口+百亿补贴UI整域;排最后广告先拦)
+# 电商:拼多多(整域,排最后广告先拦)
 DOMAIN-SUFFIX,pddpic.com,DIRECT
-DOMAIN,t00img.yangkeduo.com,DIRECT
-DOMAIN,api.yangkeduo.com,DIRECT
-DOMAIN,apiv3.yangkeduo.com,DIRECT
-DOMAIN,mobile.yangkeduo.com,DIRECT
 DOMAIN-SUFFIX,yangkeduo.com,DIRECT
 DOMAIN-SUFFIX,pinduoduo.com,DIRECT
 DOMAIN-SUFFIX,pddugc.com,DIRECT
-# 电商:淘宝/天猫/闲鱼/菜鸟图片,京东图片
+# 电商:淘宝/天猫/闲鱼/菜鸟
 DOMAIN-SUFFIX,alicdn.com,DIRECT
 DOMAIN-SUFFIX,tbcdn.cn,DIRECT
+DOMAIN-SUFFIX,taobao.com,DIRECT
+DOMAIN-SUFFIX,tmall.com,DIRECT
+DOMAIN-SUFFIX,goofish.com,DIRECT
+DOMAIN-SUFFIX,cainiao.com,DIRECT
+DOMAIN-SUFFIX,alibaba.com,DIRECT
+# 电商:京东/得物/什么值得买
 DOMAIN-SUFFIX,360buyimg.com,DIRECT
 DOMAIN-SUFFIX,jdcdn.com,DIRECT
-# 社交视频:B站/微博/小红书/知乎图片视频
+DOMAIN-SUFFIX,jd.com,DIRECT
+DOMAIN-SUFFIX,dewu.com,DIRECT
+DOMAIN-SUFFIX,poizon.com,DIRECT
+DOMAIN-SUFFIX,smzdm.com,DIRECT
+# 生活:美团/点评/饿了么
+DOMAIN-SUFFIX,meituan.net,DIRECT
+DOMAIN-SUFFIX,meituan.com,DIRECT
+DOMAIN-SUFFIX,sankuai.com,DIRECT
+DOMAIN-SUFFIX,dpfile.com,DIRECT
+DOMAIN-SUFFIX,dianping.com,DIRECT
+DOMAIN-SUFFIX,ele.me,DIRECT
+DOMAIN-SUFFIX,elemecdn.com,DIRECT
+# 社交视频:B站/微博/小红书/快手/知乎
 DOMAIN-SUFFIX,hdslb.com,DIRECT
 DOMAIN-SUFFIX,bilivideo.com,DIRECT
+DOMAIN-SUFFIX,bilibili.com,DIRECT
+DOMAIN-SUFFIX,biliapi.com,DIRECT
 DOMAIN-SUFFIX,sinaimg.cn,DIRECT
 DOMAIN-SUFFIX,weibocdn.com,DIRECT
+DOMAIN-SUFFIX,weibo.com,DIRECT
+DOMAIN-SUFFIX,weibo.cn,DIRECT
+DOMAIN-SUFFIX,sina.com.cn,DIRECT
 DOMAIN-SUFFIX,xhscdn.com,DIRECT
+DOMAIN-SUFFIX,xiaohongshu.com,DIRECT
+DOMAIN-SUFFIX,xhslink.com,DIRECT
+DOMAIN-SUFFIX,yximgs.com,DIRECT
+DOMAIN-SUFFIX,kuaishou.com,DIRECT
+DOMAIN-SUFFIX,gifshow.com,DIRECT
 DOMAIN-SUFFIX,zhimg.com,DIRECT
-# 生活:美团/大众点评图片
-DOMAIN-SUFFIX,meituan.net,DIRECT
-DOMAIN-SUFFIX,dpfile.com,DIRECT
+DOMAIN-SUFFIX,zhihu.com,DIRECT
+# 社交:酷安/脉脉/贴吧/百度网盘/百度系
+DOMAIN-SUFFIX,coolapk.com,DIRECT
+DOMAIN-SUFFIX,maimai.cn,DIRECT
+DOMAIN-SUFFIX,baidu.com,DIRECT
+DOMAIN-SUFFIX,baidupcs.com,DIRECT
+DOMAIN-SUFFIX,bcebos.com,DIRECT
+# 字节:红果/皮皮虾/今日头条(抖音系补充)
+DOMAIN-SUFFIX,pipix.com,DIRECT
+DOMAIN-SUFFIX,toutiao.com,DIRECT
+DOMAIN-SUFFIX,toutiaocdn.com,DIRECT
+DOMAIN-SUFFIX,hongguoduanju.com,DIRECT
+# 生活出行:滴滴/瑞幸/顺丰/Keep/石头/彩云/高德
+DOMAIN-SUFFIX,didiglobal.com,DIRECT
+DOMAIN-SUFFIX,didichuxing.com,DIRECT
+DOMAIN-SUFFIX,xiaojukeji.com,DIRECT
+DOMAIN-SUFFIX,udache.com,DIRECT
+DOMAIN-SUFFIX,luckincoffee.com,DIRECT
+DOMAIN-SUFFIX,lkcoffee.com,DIRECT
+DOMAIN-SUFFIX,sf-express.com,DIRECT
+DOMAIN-SUFFIX,gotokeep.com,DIRECT
+DOMAIN-SUFFIX,keepcdn.com,DIRECT
+DOMAIN-SUFFIX,roborock.com,DIRECT
+DOMAIN-SUFFIX,mi.com,DIRECT
+DOMAIN-SUFFIX,xiaomi.com,DIRECT
+DOMAIN-SUFFIX,caiyunapp.com,DIRECT
+DOMAIN-SUFFIX,cyapi.cn,DIRECT
+DOMAIN-SUFFIX,autonavi.com,DIRECT
