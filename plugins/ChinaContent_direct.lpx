@@ -1,0 +1,28 @@
+#!name = 国内内容直连 by Jarvis
+#!desc = 国内常用App非广告内容直连保底(2026-12-20 v3.2一次性全量A级:电商/社交视频/生活图片视频CDN+拼多多价格接口子域;不整域,接口保留解密去广告照拦,排广告拦截之后防影子)。
+#!author = Jarvis
+#!tag = 直连
+#!date = 2026-12-20 00:46
+
+[Rule]
+# 电商:拼多多(图片+价格接口子域,不整域yangkeduo)
+DOMAIN-SUFFIX,pddpic.com,DIRECT
+DOMAIN,t00img.yangkeduo.com,DIRECT
+DOMAIN,api.yangkeduo.com,DIRECT
+DOMAIN,apiv3.yangkeduo.com,DIRECT
+DOMAIN,mobile.yangkeduo.com,DIRECT
+# 电商:淘宝/天猫/闲鱼/菜鸟图片,京东图片
+DOMAIN-SUFFIX,alicdn.com,DIRECT
+DOMAIN-SUFFIX,tbcdn.cn,DIRECT
+DOMAIN-SUFFIX,360buyimg.com,DIRECT
+DOMAIN-SUFFIX,jdcdn.com,DIRECT
+# 社交视频:B站/微博/小红书/知乎图片视频
+DOMAIN-SUFFIX,hdslb.com,DIRECT
+DOMAIN-SUFFIX,bilivideo.com,DIRECT
+DOMAIN-SUFFIX,sinaimg.cn,DIRECT
+DOMAIN-SUFFIX,weibocdn.com,DIRECT
+DOMAIN-SUFFIX,xhscdn.com,DIRECT
+DOMAIN-SUFFIX,zhimg.com,DIRECT
+# 生活:美团/大众点评图片
+DOMAIN-SUFFIX,meituan.net,DIRECT
+DOMAIN-SUFFIX,dpfile.com,DIRECT
