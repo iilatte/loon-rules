@@ -1,0 +1,9 @@
+#!name = 拼多多图片直连 by Jarvis
+#!desc = 拼多多图片CDN直连窄补丁(2026-12-20 v3.1,只图片域不整域,接口广告不直连)。
+#!author = Jarvis
+#!tag = 直连
+#!date = 2026-12-20 00:31
+
+[Rule]
+DOMAIN-SUFFIX,pddpic.com,DIRECT
+DOMAIN,t00img.yangkeduo.com,DIRECT
