@@ -4,10 +4,12 @@
 #!icon = https://cdn.jsdelivr.net/gh/luestr/IconResource@main/App_icon/120px/CoolApk.png
 #!tag = 去广告
 #!loon_version = 3.5.1(983)
-#!date = 2026-12-20 02:40
+#!date = 2026-12-20 20:02
 
 [Rule]
 # 广告SDK域名拦截在广告联盟拦截 by Jarvis 插件统一一份,本插件只做内容过滤
+# 开屏配置接口逼降级TCP:国内直连下QUIC(UDP443)绕过MitM,init改写不触发(与值得买/京东/淘宝同法);只拒api一个域名,不碰图片CDN
+AND,((DOMAIN,api.coolapk.com),(PROTOCOL,UDP),(DEST-PORT,443)),REJECT
 
 [Rewrite]
 response if ${url} ~= /^https:\/\/api\.coolapk\.com\/v6\/main\/dataList([/?]|$)/i then response.json.jq(`if (.data|type)=="array" then .data |= map(select((type!="object") or ((.entityTemplate? != "sponsorCard") and (.title? != "精选配件")))) else . end`)
@@ -16,10 +18,13 @@ response if ${url} ~= /^https:\/\/api\.coolapk\.com\/v6\/main\/indexV8([/?]|$)/i
 response if ${url} ~= /^https:\/\/api\.coolapk\.com\/v6\/feed\/detail(\?|$)/i then response.json.jq(`if (.data|type)=="object" then .data.detailSponsorCard = [] | .data.include_goods = [] | .data.include_goods_ids = [] | (if (.data.hotReplyRows|type)=="array" then .data.hotReplyRows |= map(select(.id?)) else . end) | (if (.data.topReplyRows|type)=="array" then .data.topReplyRows |= map(select(.id?)) else . end) else . end`)
 request if ${url} ~= /^https:\/\/api\.coolapk\.com\/v6\/search\?([^#]*&)?type=hotSearch(&|$)/i then reject_dict(200)
 
-response if ${url} ~= /^https:\/\/api\.coolapk\.com\/v6\/main\/init([/?]|$)/i then response.json.jq(`if (.data|type)=="array" then .data |= map(select((type!="object") or (.entityId? != 945))) else . end`)
+# 开屏实体945:放宽API版本(v6->v数字),兼容entityId字符串与嵌套entities,保留944热搜/6390首页Tab不动
+response if ${url} ~= /^https:\/\/api\.coolapk\.com\/v\d+\/main\/init([/?]|$)/i then response.json.jq(`if (.data|type)=="array" then .data |= map(select((type!="object") or (((.entityId? // "")|tostring) != "945")) | if (type=="object" and (.entities|type)=="array") then .entities |= map(select((type!="object") or (((.entityId? // "")|tostring) != "945"))) else . end) else . end`)
+# 广告接口:jq清空data回有效结构覆盖缓存,不reject空对象(空对象会保留本地已缓存开屏,值得买已实证)
+response if ${url} ~= /^https:\/\/api\.coolapk\.com\/v\d+\/(ad|advertisement)\//i then response.json.jq(`if (.data|type)=="array" then .data=[] elif (.data|type)=="object" then .data={} else . end`)
 
 [MitM]
 hostname = api.coolapk.com
 
 [Script]
-response if ${url} ~= /^https:\/\/api\.coolapk\.com\/v6\/(feed\/replyList(\?|$)|main\/init([/?]|$))/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/coolapk.js") with tag="酷安", timeout=15, requires_body=true
+response if ${url} ~= /^https:\/\/api\.coolapk\.com\/(v6\/feed\/replyList(\?|$)|v\d+\/main\/init([/?]|$))/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/coolapk.js") with tag="酷安", timeout=15, requires_body=true
