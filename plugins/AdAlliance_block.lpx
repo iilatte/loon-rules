@@ -3,7 +3,7 @@
 #!author = Jarvis
 #!icon = https://cdn.jsdelivr.net/gh/Orz-3/mini@master/Color/Adblock.png
 #!tag = 去广告
-#!date = 2026-12-17 21:40
+#!date = 2026-12-20 19:25
 
 [Rule]
 DOMAIN-SUFFIX,pangolin-sdk-toutiao.com,REJECT
@@ -27,9 +27,12 @@ DOMAIN-SUFFIX,open.e.kuaishou.com,REJECT
 DOMAIN-SUFFIX,kwaiad.com,REJECT
 DOMAIN-SUFFIX,adkwai.com,REJECT
 
+# 什么值得买开屏:双域名双路径(app-api无版本/api带v版本),规则层先于国内内容直连整域放行
+URL-REGEX,^https?://(app-api|api)\.smzdm\.com/(v\d+/)?util/loading,REJECT-DICT
+
 [Rewrite]
 # 什么值得买开屏:自有启动广告配置接口,不依赖可莉插件缓存
-request if ${url} ~= /^https:\/\/app-api\.smzdm\.com\/util\/loading([/?]|$)/i then reject_dict(200)
+request if ${url} ~= /^https:\/\/(app-api|api)\.smzdm\.com\/(v\d+\/)?util\/loading([/?]|$)/i then reject_dict(200)
 
 [MitM]
-hostname = app-api.smzdm.com
+hostname = app-api.smzdm.com, api.smzdm.com
