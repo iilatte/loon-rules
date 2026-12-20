@@ -3,7 +3,7 @@
 #!author = Jarvis
 #!icon = https://cdn.jsdelivr.net/gh/Orz-3/mini@master/Color/Adblock.png
 #!tag = 去广告
-#!date = 2026-12-20 19:25
+#!date = 2026-12-20 20:05
 
 [Rule]
 DOMAIN-SUFFIX,pangolin-sdk-toutiao.com,REJECT
@@ -27,12 +27,30 @@ DOMAIN-SUFFIX,open.e.kuaishou.com,REJECT
 DOMAIN-SUFFIX,kwaiad.com,REJECT
 DOMAIN-SUFFIX,adkwai.com,REJECT
 
-# 什么值得买开屏:双域名双路径(app-api无版本/api带v版本),规则层先于国内内容直连整域放行
-URL-REGEX,^https?://(app-api|api)\.smzdm\.com/(v\d+/)?util/loading,REJECT-DICT
+# 开屏配置接口逼降级TCP:国内直连下QUIC(UDP443)绕过MitM改写,精确域名拒UDP443迫使HTTPS解密命中
+AND,((DOMAIN,app-api.smzdm.com),(PROTOCOL,UDP),(DEST-PORT,443)),REJECT
+AND,((DOMAIN,api.smzdm.com),(PROTOCOL,UDP),(DEST-PORT,443)),REJECT
+AND,((DOMAIN,api.m.jd.com),(PROTOCOL,UDP),(DEST-PORT,443)),REJECT
+AND,((DOMAIN,guide-acs.m.taobao.com),(PROTOCOL,UDP),(DEST-PORT,443)),REJECT
+# 淘宝广告打点精确主机(排国内直连整域之前)
+DOMAIN,df.tanx.com,REJECT
+DOMAIN,bdlog.tanx.com,REJECT
+DOMAIN,ifs.tanx.com,REJECT
+DOMAIN,adashx.m.taobao.com,REJECT
+DOMAIN,h-adashx.ut.taobao.com,REJECT
 
 [Rewrite]
-# 什么值得买开屏:自有启动广告配置接口,不依赖可莉插件缓存
-request if ${url} ~= /^https:\/\/(app-api|api)\.smzdm\.com\/(v\d+\/)?util\/loading([/?]|$)/i then reject_dict(200)
+# 什么值得买开屏:双域名双路径。不能reject空对象——App解析不到有效配置会保留本地已缓存开屏百分百复现;须回有效结构把广告日期推到2030并关展示,覆盖缓存(blackmatrix7成熟脚本同法)
+response if ${url} ~= /^https:\/\/(app-api|api)\.smzdm\.com\/(v\d+\/)?util\/loading([/?]|$)/i then response.json.jq(`if (.data|type)=="array" then .data |= map(if type=="object" then .start_date="2030-12-24 00:00:00" | .end_date="2030-12-24 23:59:59" | .unix_start_date="1924272000" | .unix_end_date="1924358399" | .is_show_ad="0" else . end) elif (.data|type)=="object" then .data.start_date="2030-12-24 00:00:00" | .data.end_date="2030-12-24 23:59:59" | .data.unix_start_date="1924272000" | .data.unix_end_date="1924358399" | .data.is_show_ad="0" else . end`)
+
+# 京东开屏:functionId=start响应改写(blackmatrix7 startup同法),保留结构次数清零时间推未来覆盖缓存,不reject空对象
+response if ${url} ~= /^https:\/\/api\.m\.jd\.com\/client\.action\?([^#]*&)?functionId=start(&|$)/i then response.json.jq(`(if (.images|type)=="array" then .images |= map(if type=="array" then map(if type=="object" then .showTimes=0 | .onlineTime="2030-12-24 00:00:00" | .referralsTime="2030-12-25 00:00:00" | .time=0 else . end) elif type=="object" then .showTimes=0 | .onlineTime="2030-12-24 00:00:00" | .referralsTime="2030-12-25 00:00:00" | .time=0 else . end) else . end) | (if has("countdown") then .countdown=100 else . end) | (if has("showTimesDaily") then .showTimesDaily=0 else . end)`)
+# 淘宝开屏配置:只删taobao-splash字段保留首页业务区块(ForestofTime TaobaoAds同法)
+response if ${url} ~= /^https:\/\/guide-acs\.m\.taobao\.com\/gw\/mtop\.taobao\.wireless\.home\.splash\.awesome\.get([/?]|$)/i then response.json.jq(`del(.data.containers.splash_home_base.base.sections[]?.bizData["taobao-splash"])`)
+# 淘宝PopLayer弹窗配置:关启用清素材
+response if ${url} ~= /^https:\/\/poplayer\.template\.alibaba\.com\/popcdn\/2\/config\.json([/?]|$)/i then response.json.jq(`.enable=false | (if has("res") then .res=[] else . end) | (if has("mainRes") then .mainRes=[] else . end) | (if has("props") then .props={} else . end) | (if has("pages") then .pages=[] else . end)`)
+# 淘宝开屏素材兜底:共享CDN只按精确开屏尺寸路径
+request if ${url} ~= /^https:\/\/(heic|gw)\.alicdn\.com\/.*(tps-1125-1602|tps-1080-1920|tps-1125-1950|tps-720-1280)/i then reject_img(200)
 
 [MitM]
-hostname = app-api.smzdm.com, api.smzdm.com
+hostname = app-api.smzdm.com, api.smzdm.com, api.m.jd.com, guide-acs.m.taobao.com, poplayer.template.alibaba.com, heic.alicdn.com, gw.alicdn.com
