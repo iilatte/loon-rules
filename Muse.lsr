@@ -1,7 +1,7 @@
 # Muse 专用规则 - Loon 在线订阅版 (.lsr)
-# 版本: 2026-12-14 15:05 v1.6
+# 版本: 2026-12-25 v1.7
 # 维护: Jarvis
-# 只列域名,不定节点;策略在主配置订阅行绑定(Muse策略,新加坡为主)。
+# 只列域名,不定节点;策略在主配置订阅行绑定(Muse策略,现行香港>新加坡>日本>韩国>美国>兜底,手机现行配置为准)。
 # 含 Meta 系: facebook/instagram/whatsapp/threads/messenger 及其 CDN。
 DOMAIN-SUFFIX,muse.ai
 DOMAIN-SUFFIX,metaaivm.com
