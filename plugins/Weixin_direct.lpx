@@ -6,7 +6,6 @@
 #!date = 2026-12-25 01:10
 
 [Rule]
-DOMAIN,dns.weixin.qq.com,DIRECT
 DOMAIN-SUFFIX,weixin.qq.com,DIRECT
 DOMAIN-SUFFIX,weixin.com,DIRECT
 DOMAIN-SUFFIX,wechat.com,DIRECT
