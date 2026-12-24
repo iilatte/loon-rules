@@ -3,7 +3,7 @@
 #!author = Jarvis
 #!icon = https://cdn.jsdelivr.net/gh/Orz-3/mini@master/Color/Adblock.png
 #!tag = 去广告
-#!date = 2026-12-25 00:35
+#!date = 2026-12-25 00:48
 
 [Rule]
 DOMAIN-SUFFIX,pangolin-sdk-toutiao.com,REJECT
@@ -38,6 +38,10 @@ AND,((DOMAIN,api.m.jd.com),(PROTOCOL,UDP),(DEST-PORT,443)),REJECT
 AND,((DOMAIN,guide-acs.m.taobao.com),(PROTOCOL,QUIC)),REJECT
 AND,((DOMAIN,guide-acs.m.taobao.com),(PROTOCOL,UDP),(DEST-PORT,443)),REJECT
 # 淘宝广告打点精确主机(排国内直连整域之前)
+# 闲鱼开屏2026-12-25截图:tanx广告SDK配置域sdk-config.tanx.com四次走GEOIP直连漏放;acs.m.taobao.com已解密但QUIC绕过改写,同guide-acs逼降级TCP
+DOMAIN,sdk-config.tanx.com,REJECT
+AND,((DOMAIN,acs.m.taobao.com),(PROTOCOL,QUIC)),REJECT
+AND,((DOMAIN,acs.m.taobao.com),(PROTOCOL,UDP),(DEST-PORT,443)),REJECT
 DOMAIN,df.tanx.com,REJECT
 DOMAIN,bdlog.tanx.com,REJECT
 DOMAIN,ifs.tanx.com,REJECT
