@@ -3,7 +3,7 @@
 #!author = Jarvis
 #!icon = https://cdn.jsdelivr.net/gh/Orz-3/mini@master/Color/Adblock.png
 #!tag = 去广告
-#!date = 2026-12-25 00:52
+#!date = 2026-12-25 00:55
 
 [Rule]
 DOMAIN-SUFFIX,pangolin-sdk-toutiao.com,REJECT
@@ -63,6 +63,11 @@ DOMAIN,mssdk.volces.com,REJECT
 DOMAIN-SUFFIX,shuzilm.cn,REJECT
 IP-CIDR,119.29.29.88/32,REJECT,no-resolve
 IP-CIDR,119.29.29.90/32,REJECT,no-resolve
+
+# 2026-12-25彻查请求记录实测漏放:sdk.adhuanxiao.com两次GEOIP直连成功(广告SDK)、detailroi归因长连接直连、值得买统计变体域analytics-api-01被整域直连影子
+DOMAIN-SUFFIX,adhuanxiao.com,REJECT
+DOMAIN-SUFFIX,detailroi.com,REJECT
+DOMAIN,analytics-api-01.smzdm.com,REJECT
 
 [Rewrite]
 # 什么值得买开屏:双域名双路径。不能reject空对象——App解析不到有效配置会保留本地已缓存开屏百分百复现;须回有效结构把广告日期推到2030并关展示,覆盖缓存(blackmatrix7成熟脚本同法)
