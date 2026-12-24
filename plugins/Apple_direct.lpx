@@ -3,7 +3,8 @@
 #!author = Jarvis
 #!icon = https://cdn.jsdelivr.net/gh/Orz-3/mini@master/Color/Apple.png
 #!tag = 直连+拦截
-#!date = 2026-12-25 01:10
+#!loon_version = 3.5.1(983)
+#!date = 2026-12-25 01:20
 
 [Rule]
 DOMAIN-SUFFIX,api-adservices.apple.com,REJECT
@@ -36,3 +37,4 @@ DOMAIN-SUFFIX,appsto.re,DIRECT
 DOMAIN,www-cdn.icloud.com.akadns.net,DIRECT
 DOMAIN,init.push-apple.com.akadns.net,DIRECT
 DOMAIN,bag-cdn.itunes-apple.com.akadns.net,DIRECT
+DOMAIN,gsa.idms-apple.com.akadns.net,DIRECT
