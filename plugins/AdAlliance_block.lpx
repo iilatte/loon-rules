@@ -3,7 +3,7 @@
 #!author = Jarvis
 #!icon = https://cdn.jsdelivr.net/gh/Orz-3/mini@master/Color/Adblock.png
 #!tag = 去广告
-#!date = 2026-12-20 20:05
+#!date = 2026-12-25 00:22
 
 [Rule]
 DOMAIN-SUFFIX,pangolin-sdk-toutiao.com,REJECT
@@ -27,10 +27,15 @@ DOMAIN-SUFFIX,open.e.kuaishou.com,REJECT
 DOMAIN-SUFFIX,kwaiad.com,REJECT
 DOMAIN-SUFFIX,adkwai.com,REJECT
 
-# 开屏配置接口逼降级TCP:国内直连下QUIC(UDP443)绕过MitM改写,精确域名拒UDP443迫使HTTPS解密命中
+# 开屏配置接口逼降级TCP:国内直连下QUIC绕过MitM改写,精确域名拒QUIC/UDP443迫使HTTPS解密命中
+# 2026-12-25实测:Loon 3.5.5把QUIC与UDP分开判定,PROTOCOL,UDP不命中QUIC流量,必须QUIC/UDP两条并存(与酷安同法)
+AND,((DOMAIN,app-api.smzdm.com),(PROTOCOL,QUIC)),REJECT
 AND,((DOMAIN,app-api.smzdm.com),(PROTOCOL,UDP),(DEST-PORT,443)),REJECT
+AND,((DOMAIN,api.smzdm.com),(PROTOCOL,QUIC)),REJECT
 AND,((DOMAIN,api.smzdm.com),(PROTOCOL,UDP),(DEST-PORT,443)),REJECT
+AND,((DOMAIN,api.m.jd.com),(PROTOCOL,QUIC)),REJECT
 AND,((DOMAIN,api.m.jd.com),(PROTOCOL,UDP),(DEST-PORT,443)),REJECT
+AND,((DOMAIN,guide-acs.m.taobao.com),(PROTOCOL,QUIC)),REJECT
 AND,((DOMAIN,guide-acs.m.taobao.com),(PROTOCOL,UDP),(DEST-PORT,443)),REJECT
 # 淘宝广告打点精确主机(排国内直连整域之前)
 DOMAIN,df.tanx.com,REJECT
