@@ -3,7 +3,7 @@
 #!author = Jarvis
 #!icon = https://cdn.jsdelivr.net/gh/Orz-3/mini@master/Color/Adblock.png
 #!tag = 去广告
-#!date = 2026-12-25 00:55
+#!date = 2026-12-25 01:00
 
 [Rule]
 DOMAIN-SUFFIX,pangolin-sdk-toutiao.com,REJECT
@@ -68,6 +68,12 @@ IP-CIDR,119.29.29.90/32,REJECT,no-resolve
 DOMAIN-SUFFIX,adhuanxiao.com,REJECT
 DOMAIN-SUFFIX,detailroi.com,REJECT
 DOMAIN,analytics-api-01.smzdm.com,REJECT
+
+# 2026-12-25归拢散落通用广告域到本插件一份:ogads被googleapis整域放行、szmg原在腾讯直连、anythink/1rtb原在微信小程序去广告
+DOMAIN,ogads-pa.googleapis.com,REJECT
+DOMAIN-SUFFIX,szmg.qq.com,REJECT
+DOMAIN-SUFFIX,adx-cn.anythinktech.com,REJECT
+DOMAIN-SUFFIX,sdk.1rtb.net,REJECT
 
 [Rewrite]
 # 什么值得买开屏:双域名双路径。不能reject空对象——App解析不到有效配置会保留本地已缓存开屏百分百复现;须回有效结构把广告日期推到2030并关展示,覆盖缓存(blackmatrix7成熟脚本同法)

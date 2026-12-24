@@ -3,11 +3,10 @@
 #!author = Jarvis
 #!icon = https://cdn.jsdelivr.net/gh/luestr/IconResource@main/App_icon/120px/QQ.png
 #!tag = 直连+拦截
-#!date = 2026-12-17 21:40
+#!date = 2026-12-25 01:00
 
 [Rule]
-DOMAIN-SUFFIX,szmg.qq.com,REJECT
-DOMAIN-SUFFIX,sdkreport.e.qq.com,REJECT
+# 广告域已归拢广告联盟拦截插件(szmg/e.qq),本插件只留直连
 DOMAIN-SUFFIX,qq.com,DIRECT
 DOMAIN-SUFFIX,tencent.com,DIRECT
 DOMAIN-SUFFIX,gtimg.cn,DIRECT

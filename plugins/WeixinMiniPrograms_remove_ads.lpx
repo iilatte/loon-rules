@@ -1,10 +1,9 @@
 #!name = 微信小程序去广告 by Jarvis
-#!desc = 小程序广告联盟补充拦截;优量汇/穿山甲/Sigmob/快手/百度联盟等通用广告SDK在广告联盟拦截插件统一一份。参考 fmz200/wool_scripts 公开规则改写。免MitM。
+#!desc = 通用广告域已归拢广告联盟拦截插件统一一份,本插件已无自有规则,待主配置升版删除引用。
 #!author = Jarvis
 #!icon = https://cdn.jsdelivr.net/gh/luestr/IconResource@main/App_icon/120px/Weixin.png
 #!tag = 去广告
-#!date = 2026-12-14 10:55
+#!date = 2026-12-25 01:00
 
 [Rule]
-DOMAIN-SUFFIX,adx-cn.anythinktech.com,REJECT
-DOMAIN-SUFFIX,sdk.1rtb.net,REJECT
+# 通用广告域已归拢广告联盟拦截插件,本插件无自有规则,待主配置升版时删除本插件引用
