@@ -1,10 +1,10 @@
 #!name = 百度搜索直达 by Jarvis
-#!desc = 去掉百度唤起App跳转,点击结果直达原站;隐藏百家号推广/大家还在搜/相关搜索/百度热搜区块(仅搜索页,百家号站内不藏)。自带精确直连,不依赖G7插件。唤起拦截在request阶段直接返回,不先请求唤起服务器(2026-12-17修阶段错配)。
+#!desc = 去掉百度唤起App跳转,点击结果直达原站;隐藏百家号推广/大家还在搜/相关搜索/百度热搜区块(仅搜索页,百家号站内不藏)。自带精确直连,不依赖G7插件。唤起拦截在request阶段直接返回,不先请求唤起服务器。
 #!author = Jarvis
 #!icon = https://cdn.jsdelivr.net/gh/luestr/IconResource@main/App_icon/120px/Baidu.png
 #!tag = 搜索直达
 #!loon_version = 3.5.1(983)
-#!date = 2026-12-17 21:40
+#!date = 2026-12-25 01:10
 
 [Rule]
 DOMAIN,m.baidu.com,DIRECT

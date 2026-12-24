@@ -1,6 +1,6 @@
 # Google 专用规则 - Loon 在线订阅版 (.lsr)
-# 版本: 2026-12-14 10:55 v1.2
-# 维护: Jarvis;策略在主配置订阅行绑定(Google策略,新加坡为主)。
+# 版本: 2026-12-25 v1.3
+# 维护: Jarvis;策略在主配置订阅行绑定(Google策略,现行香港>新加坡>日本>韩国>美国>兜底,手机现行配置为准)。
 # 广告/追踪域名与google.cn直连不在此表(Google直连 by Jarvis 插件)。
 DOMAIN-SUFFIX,google.com
 DOMAIN-SUFFIX,google.com.hk

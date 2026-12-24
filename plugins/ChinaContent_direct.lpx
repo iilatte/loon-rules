@@ -1,8 +1,8 @@
 #!name = 国内内容直连 by Jarvis
-#!desc = 国内常用App全部非广告内容直连保底(2026-12-20 v3.7全量补齐:电商/社交视频/生活出行常用App主域+CDN整域直连;本插件排最后,广告层先拦防影子,图片视频价格UI接口不落代理)。
+#!desc = 国内常用App全部非广告内容直连保底(电商/社交视频/生活出行常用App主域+CDN整域直连;本插件排最后,广告层先拦防影子,图片视频价格UI接口不落代理)。
 #!author = Jarvis
 #!tag = 直连
-#!date = 2026-12-25 00:45
+#!date = 2026-12-25 01:10
 
 [Rule]
 # 电商:拼多多(整域,排最后广告先拦)
@@ -80,7 +80,7 @@ DOMAIN-SUFFIX,xiaomi.com,DIRECT
 DOMAIN-SUFFIX,caiyunapp.com,DIRECT
 DOMAIN-SUFFIX,cyapi.cn,DIRECT
 DOMAIN-SUFFIX,autonavi.com,DIRECT
-# 2026-12-25请求记录实测补:加密解析本身/国内视频办公/字节与云CDN显式直连,不落兜底代理或地区判定
+# 加密解析本身/国内视频办公/字节与云CDN显式直连,不落兜底代理或地区判定
 DOMAIN,doh.pub,DIRECT
 DOMAIN-SUFFIX,youku.com,DIRECT
 DOMAIN-SUFFIX,wasu.tv,DIRECT

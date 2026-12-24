@@ -1,20 +1,20 @@
 #!name = 酷安去广告 by Jarvis
-#!desc = 开屏广告SDK拦截在广告联盟拦截插件统一一份 + 帖子推广过滤 + 去热搜榜。2026-12-25实测大列表接口经MitM整包改写后34-51秒失败致数码页加载不出,已撤main/dataList、page/dataList、main/indexV8三条大列表jq改写保加载,开屏init/ad过滤保留。需开启 MitM 并信任证书;开屏部分免 MitM。远程脚本fmz200浮动引用,已验证2026-12-17。
+#!desc = 开屏广告SDK拦截在广告联盟拦截插件统一一份 + 帖子推广过滤 + 去热搜榜。大列表接口不做整包改写保加载,开屏init/ad过滤保留。需开启 MitM 并信任证书;开屏部分免 MitM。远程脚本fmz200浮动引用。
 #!author = Jarvis(基于RuCu6/可莉版,脚本fmz200)
 #!icon = https://cdn.jsdelivr.net/gh/luestr/IconResource@main/App_icon/120px/CoolApk.png
 #!tag = 去广告
 #!loon_version = 3.5.1(983)
-#!date = 2026-12-25 00:42
+#!date = 2026-12-25 01:10
 
 [Rule]
 # 广告SDK域名拦截在广告联盟拦截 by Jarvis 插件统一一份,本插件只做内容过滤
 # 开屏配置接口逼降级TCP:国内直连下QUIC绕过MitM,init改写不触发;只拒api一个域名,不碰图片CDN
-# 2026-12-25实测:Loon 3.5.5把QUIC与UDP分开判定,PROTOCOL,UDP不命中QUIC流量(模拟quic走DIRECT放行),必须QUIC/UDP两条并存
+# Loon把QUIC与UDP分开判定,必须QUIC/UDP两条并存
 AND,((DOMAIN,api.coolapk.com),(PROTOCOL,QUIC)),REJECT
 AND,((DOMAIN,api.coolapk.com),(PROTOCOL,UDP),(DEST-PORT,443)),REJECT
 
 [Rewrite]
-# 大列表三接口不做整包jq改写:2026-12-25请求记录page/dataList三条50-131KB耗时39-51秒failed、indexV8一条70KB耗时34秒failed,小响应20-46KB则0.7-2秒completed;撤改写保数码页/首页加载,推广卡可能露出,开屏init/ad仍过滤
+# 大列表三接口不做整包jq改写保加载,推广卡可能露出,开屏init/ad仍过滤
 response if ${url} ~= /^https:\/\/api\.coolapk\.com\/v6\/feed\/detail(\?|$)/i then response.json.jq(`if (.data|type)=="object" then .data.detailSponsorCard = [] | .data.include_goods = [] | .data.include_goods_ids = [] | (if (.data.hotReplyRows|type)=="array" then .data.hotReplyRows |= map(select(.id?)) else . end) | (if (.data.topReplyRows|type)=="array" then .data.topReplyRows |= map(select(.id?)) else . end) else . end`)
 request if ${url} ~= /^https:\/\/api\.coolapk\.com\/v6\/search\?([^#]*&)?type=hotSearch(&|$)/i then reject_dict(200)
 

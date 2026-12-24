@@ -3,7 +3,7 @@
 #!author = Jarvis
 #!icon = https://cdn.jsdelivr.net/gh/Orz-3/mini@master/Color/Adblock.png
 #!tag = 去广告
-#!date = 2026-12-25 01:00
+#!date = 2026-12-25 01:10
 
 [Rule]
 DOMAIN-SUFFIX,pangolin-sdk-toutiao.com,REJECT
@@ -28,7 +28,7 @@ DOMAIN-SUFFIX,kwaiad.com,REJECT
 DOMAIN-SUFFIX,adkwai.com,REJECT
 
 # 开屏配置接口逼降级TCP:国内直连下QUIC绕过MitM改写,精确域名拒QUIC/UDP443迫使HTTPS解密命中
-# 2026-12-25实测:Loon 3.5.5把QUIC与UDP分开判定,PROTOCOL,UDP不命中QUIC流量,必须QUIC/UDP两条并存(与酷安同法)
+# Loon把QUIC与UDP分开判定,必须QUIC/UDP两条并存
 AND,((DOMAIN,app-api.smzdm.com),(PROTOCOL,QUIC)),REJECT
 AND,((DOMAIN,app-api.smzdm.com),(PROTOCOL,UDP),(DEST-PORT,443)),REJECT
 AND,((DOMAIN,api.smzdm.com),(PROTOCOL,QUIC)),REJECT
@@ -38,7 +38,7 @@ AND,((DOMAIN,api.m.jd.com),(PROTOCOL,UDP),(DEST-PORT,443)),REJECT
 AND,((DOMAIN,guide-acs.m.taobao.com),(PROTOCOL,QUIC)),REJECT
 AND,((DOMAIN,guide-acs.m.taobao.com),(PROTOCOL,UDP),(DEST-PORT,443)),REJECT
 # 淘宝广告打点精确主机(排国内直连整域之前)
-# 闲鱼开屏2026-12-25截图:tanx广告SDK配置域sdk-config.tanx.com四次走GEOIP直连漏放;acs.m.taobao.com已解密但QUIC绕过改写,同guide-acs逼降级TCP
+# tanx广告SDK配置域精确拦;acs.m.taobao.com同guide-acs逼降级TCP
 DOMAIN,sdk-config.tanx.com,REJECT
 AND,((DOMAIN,acs.m.taobao.com),(PROTOCOL,QUIC)),REJECT
 AND,((DOMAIN,acs.m.taobao.com),(PROTOCOL,UDP),(DEST-PORT,443)),REJECT
@@ -48,13 +48,13 @@ DOMAIN,ifs.tanx.com,REJECT
 DOMAIN,adashx.m.taobao.com,REJECT
 DOMAIN,h-adashx.ut.taobao.com,REJECT
 
-# 2026-12-25插件全查实测漏放:值得买统计域99次直连慢31秒/次、roiplusad广告SDK走GEOIP直连、阿里HTTPDNS绕过
+# 值得买统计域/roiplusad广告SDK/阿里HTTPDNS绕过精确拦
 DOMAIN,analytics-api.smzdm.com,REJECT
 DOMAIN-SUFFIX,roiplusad.com,REJECT
 DOMAIN,dns.alidns.com,REJECT
 
-# 酷安开屏2026-12-25 00:33冷启动实测漏放:init改写脚本均触发仍播京东赫莲娜,同秒广告SDK配置/投放域直连成功
-# sdkquic.e.qq.com QUIC被腾讯直连qq.com整域影子;dg.k.jd.com/dgstatic.jd.com被国内直连jd.com整域影子;广告联盟排直连前精确拦
+# 广告SDK配置/投放域精确拦,init改写挡不住SDK自有投放
+# 广告投放域排直连整域前精确拦,防影子放行
 DOMAIN-SUFFIX,e.qq.com,REJECT
 DOMAIN,dg.k.jd.com,REJECT
 DOMAIN,dgstatic.jd.com,REJECT
@@ -64,12 +64,12 @@ DOMAIN-SUFFIX,shuzilm.cn,REJECT
 IP-CIDR,119.29.29.88/32,REJECT,no-resolve
 IP-CIDR,119.29.29.90/32,REJECT,no-resolve
 
-# 2026-12-25彻查请求记录实测漏放:sdk.adhuanxiao.com两次GEOIP直连成功(广告SDK)、detailroi归因长连接直连、值得买统计变体域analytics-api-01被整域直连影子
+# 广告SDK/归因/统计变体域精确拦
 DOMAIN-SUFFIX,adhuanxiao.com,REJECT
 DOMAIN-SUFFIX,detailroi.com,REJECT
 DOMAIN,analytics-api-01.smzdm.com,REJECT
 
-# 2026-12-25归拢散落通用广告域到本插件一份:ogads被googleapis整域放行、szmg原在腾讯直连、anythink/1rtb原在微信小程序去广告
+# 通用广告域归拢本插件一份,排直连整域前
 DOMAIN,ogads-pa.googleapis.com,REJECT
 DOMAIN-SUFFIX,szmg.qq.com,REJECT
 DOMAIN-SUFFIX,adx-cn.anythinktech.com,REJECT
