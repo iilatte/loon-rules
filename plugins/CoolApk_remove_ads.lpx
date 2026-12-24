@@ -4,11 +4,13 @@
 #!icon = https://cdn.jsdelivr.net/gh/luestr/IconResource@main/App_icon/120px/CoolApk.png
 #!tag = 去广告
 #!loon_version = 3.5.1(983)
-#!date = 2026-12-20 20:02
+#!date = 2026-12-25 00:20
 
 [Rule]
 # 广告SDK域名拦截在广告联盟拦截 by Jarvis 插件统一一份,本插件只做内容过滤
-# 开屏配置接口逼降级TCP:国内直连下QUIC(UDP443)绕过MitM,init改写不触发(与值得买/京东/淘宝同法);只拒api一个域名,不碰图片CDN
+# 开屏配置接口逼降级TCP:国内直连下QUIC绕过MitM,init改写不触发;只拒api一个域名,不碰图片CDN
+# 2026-12-25实测:Loon 3.5.5把QUIC与UDP分开判定,PROTOCOL,UDP不命中QUIC流量(模拟quic走DIRECT放行),必须QUIC/UDP两条并存
+AND,((DOMAIN,api.coolapk.com),(PROTOCOL,QUIC)),REJECT
 AND,((DOMAIN,api.coolapk.com),(PROTOCOL,UDP),(DEST-PORT,443)),REJECT
 
 [Rewrite]
