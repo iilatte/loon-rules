@@ -3,7 +3,7 @@
 #!author = Jarvis
 #!icon = https://cdn.jsdelivr.net/gh/Orz-3/mini@master/Color/Adblock.png
 #!tag = 去广告
-#!date = 2026-12-25 00:48
+#!date = 2026-12-25 00:52
 
 [Rule]
 DOMAIN-SUFFIX,pangolin-sdk-toutiao.com,REJECT
@@ -52,6 +52,17 @@ DOMAIN,h-adashx.ut.taobao.com,REJECT
 DOMAIN,analytics-api.smzdm.com,REJECT
 DOMAIN-SUFFIX,roiplusad.com,REJECT
 DOMAIN,dns.alidns.com,REJECT
+
+# 酷安开屏2026-12-25 00:33冷启动实测漏放:init改写脚本均触发仍播京东赫莲娜,同秒广告SDK配置/投放域直连成功
+# sdkquic.e.qq.com QUIC被腾讯直连qq.com整域影子;dg.k.jd.com/dgstatic.jd.com被国内直连jd.com整域影子;广告联盟排直连前精确拦
+DOMAIN-SUFFIX,e.qq.com,REJECT
+DOMAIN,dg.k.jd.com,REJECT
+DOMAIN,dgstatic.jd.com,REJECT
+DOMAIN,tnc3-alisc1.zijieapi.com,REJECT
+DOMAIN,mssdk.volces.com,REJECT
+DOMAIN-SUFFIX,shuzilm.cn,REJECT
+IP-CIDR,119.29.29.88/32,REJECT,no-resolve
+IP-CIDR,119.29.29.90/32,REJECT,no-resolve
 
 [Rewrite]
 # 什么值得买开屏:双域名双路径。不能reject空对象——App解析不到有效配置会保留本地已缓存开屏百分百复现;须回有效结构把广告日期推到2030并关展示,覆盖缓存(blackmatrix7成熟脚本同法)
