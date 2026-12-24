@@ -38,4 +38,4 @@ DOMAIN,www-cdn.icloud.com.akadns.net,DIRECT
 DOMAIN,init.push-apple.com.akadns.net,DIRECT
 DOMAIN,bag-cdn.itunes-apple.com.akadns.net,DIRECT
 DOMAIN,gsa.idms-apple.com.akadns.net,DIRECT
-AND,((IP-CIDR,17.0.0.0/8,no-resolve),(DEST-PORT,123)),DIRECT
+AND,((IP-CIDR,17.0.0.0/8),(DEST-PORT,123)),DIRECT
