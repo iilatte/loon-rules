@@ -3,7 +3,7 @@
 #!author = Jarvis
 #!icon = https://cdn.jsdelivr.net/gh/Orz-3/mini@master/Color/Adblock.png
 #!tag = 去广告
-#!date = 2026-12-25 00:22
+#!date = 2026-12-25 00:35
 
 [Rule]
 DOMAIN-SUFFIX,pangolin-sdk-toutiao.com,REJECT
@@ -43,6 +43,11 @@ DOMAIN,bdlog.tanx.com,REJECT
 DOMAIN,ifs.tanx.com,REJECT
 DOMAIN,adashx.m.taobao.com,REJECT
 DOMAIN,h-adashx.ut.taobao.com,REJECT
+
+# 2026-12-25插件全查实测漏放:值得买统计域99次直连慢31秒/次、roiplusad广告SDK走GEOIP直连、阿里HTTPDNS绕过
+DOMAIN,analytics-api.smzdm.com,REJECT
+DOMAIN-SUFFIX,roiplusad.com,REJECT
+DOMAIN,dns.alidns.com,REJECT
 
 [Rewrite]
 # 什么值得买开屏:双域名双路径。不能reject空对象——App解析不到有效配置会保留本地已缓存开屏百分百复现;须回有效结构把广告日期推到2030并关展示,覆盖缓存(blackmatrix7成熟脚本同法)
