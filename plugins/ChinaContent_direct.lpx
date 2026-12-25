@@ -2,9 +2,12 @@
 #!desc = 国内常用App全部非广告内容直连保底(电商/社交视频/生活出行常用App主域+CDN整域直连;本插件排最后,广告层先拦防影子,图片视频价格UI接口不落代理)。
 #!author = Jarvis
 #!tag = 直连
-#!date = 2026-12-25 01:10
+#!date = 2026-12-25 18:10
 
 [Rule]
+# 今日记录审计补直连(2026-12-25实测走香港代理):京办通SSO/携程图片CDN
+DOMAIN,sso.jingbantong.com,DIRECT
+DOMAIN-SUFFIX,ctripcorp.com,DIRECT
 # 电商:拼多多(整域,排最后广告先拦)
 DOMAIN-SUFFIX,pddpic.com,DIRECT
 DOMAIN-SUFFIX,yangkeduo.com,DIRECT

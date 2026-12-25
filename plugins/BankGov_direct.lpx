@@ -3,7 +3,7 @@
 #!author = Jarvis
 #!icon = https://cdn.jsdelivr.net/gh/luestr/IconResource@main/App_icon/120px/UnionPay.png
 #!tag = 直连
-#!date = 2026-12-17 21:40
+#!date = 2026-12-25 18:10
 
 [Rule]
 DOMAIN-SUFFIX,bankcomm.com,DIRECT
@@ -31,5 +31,7 @@ DOMAIN-SUFFIX,mybank.cn,DIRECT
 DOMAIN-SUFFIX,bankofbeijing.com.cn,DIRECT
 DOMAIN-SUFFIX,unionpay.com,DIRECT
 DOMAIN-SUFFIX,95516.com,DIRECT
+# 12306广告子域精确拦在整域直连前(2026-12-25今日记录审计实测被后缀放行)
+DOMAIN,ad.12306.cn,REJECT
 DOMAIN-SUFFIX,12306.cn,DIRECT
 DOMAIN-SUFFIX,gov.cn,DIRECT

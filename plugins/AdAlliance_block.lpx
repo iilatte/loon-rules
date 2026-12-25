@@ -3,7 +3,7 @@
 #!author = Jarvis
 #!icon = https://cdn.jsdelivr.net/gh/Orz-3/mini@master/Color/Adblock.png
 #!tag = 去广告
-#!date = 2026-12-25 13:55
+#!date = 2026-12-25 18:10
 
 [Rule]
 DOMAIN-SUFFIX,pangolin-sdk-toutiao.com,REJECT
@@ -56,6 +56,14 @@ DOMAIN,dns.alidns.com,REJECT
 # 广告SDK配置/投放域精确拦,init改写挡不住SDK自有投放
 # 广告投放域排直连整域前精确拦,防影子放行
 DOMAIN-SUFFIX,e.qq.com,REJECT
+# 阿里深链/广告配置通道精确拦(2026-12-25酷安冷启动实测直连成功7089字节,排alicdn整域直连前)
+DOMAIN,userlink.alicdn.com,REJECT
+# 今日记录审计漏放行精确拦(2026-12-25):统计/广告小域+invalid.invalid的STUN探测永不可能成功省代理开销
+DOMAIN,invalid.invalid,REJECT
+DOMAIN,ad.3.cn,REJECT
+DOMAIN,adashx.ut.amap.com,REJECT
+DOMAIN-SUFFIX,clarity.ms,REJECT
+DOMAIN,whos.amung.us,REJECT
 DOMAIN,dg.k.jd.com,REJECT
 DOMAIN,dgstatic.jd.com,REJECT
 DOMAIN,tnc3-alisc1.zijieapi.com,REJECT

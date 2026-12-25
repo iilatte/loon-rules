@@ -4,7 +4,7 @@
 #!icon = https://cdn.jsdelivr.net/gh/luestr/IconResource@main/App_icon/120px/CoolApk.png
 #!tag = 去广告
 #!loon_version = 3.5.1(983)
-#!date = 2026-12-25 13:55
+#!date = 2026-12-25 18:05
 
 [Rule]
 # 广告SDK域名拦截在广告联盟拦截 by Jarvis 插件统一一份,本插件只做内容过滤
@@ -18,8 +18,8 @@ AND,((DOMAIN,api.coolapk.com),(PROTOCOL,UDP),(DEST-PORT,443)),REJECT
 response if ${url} ~= /^https:\/\/api\.coolapk\.com\/v6\/feed\/detail(\?|$)/i then response.json.jq(`if (.data|type)=="object" then .data.detailSponsorCard = [] | .data.include_goods = [] | .data.include_goods_ids = [] | (if (.data.hotReplyRows|type)=="array" then .data.hotReplyRows |= map(select(.id?)) else . end) | (if (.data.topReplyRows|type)=="array" then .data.topReplyRows |= map(select(.id?)) else . end) else . end`)
 request if ${url} ~= /^https:\/\/api\.coolapk\.com\/v6\/search\?([^#]*&)?type=hotSearch(&|$)/i then reject_dict(200)
 
-# 开屏实体双条件删除(乔巴复核):递归任意层级,只删entityId=945且title/entityTitle/template任一含splash/开屏的实体;单945或单标题含开屏都保留防误伤,init与indexV8双接口,保留944热搜/6390首页Tab;945无开屏字样时靠远程脚本兜底,真机验证
-response if ${url} ~= /^https:\/\/api\.coolapk\.com\/v\d+\/(main\/init|main\/indexV8)([/?]|$)/i then response.json.jq(`walk(if type=="array" then map(select((type!="object") or ((((.entityId? // "")|tostring)=="945" and any([.title?,.entityTitle?,.template?][] | select(type=="string"); test("splash|开屏";"i"))) | not))) else . end)`)
+# 开屏实体无条件删除(2026-12-25 17:54老大反馈仍有开屏,双条件收窄撤销):945即开屏广告实体(远程脚本注释实证),递归任意层级无条件删entityId=945(数字与字符串都删),标题条件整段不要防误删标题含开屏的正常帖子;init与indexV8双接口,保留944热搜/6390首页Tab。开屏当次由SDK缓存播出,改写只防续命,老大需更新资源后清一次酷安缓存再冷启动两次
+response if ${url} ~= /^https:\/\/api\.coolapk\.com\/v\d+\/(main\/init|main\/indexV8)([/?]|$)/i then response.json.jq(`walk(if type=="array" then map(select((type!="object") or (((.entityId? // "")|tostring)!="945"))) else . end)`)
 # 广告接口:jq清空data回有效结构覆盖缓存,不reject空对象(空对象会保留本地已缓存开屏,值得买已实证)
 response if ${url} ~= /^https:\/\/api\.coolapk\.com\/v\d+\/(ad|advertisement)\//i then response.json.jq(`if (.data|type)=="array" then .data=[] elif (.data|type)=="object" then .data={} else . end`)
 

@@ -4,11 +4,17 @@
 #!icon = https://cdn.jsdelivr.net/gh/Orz-3/mini@master/Color/Apple.png
 #!tag = 直连+拦截
 #!loon_version = 3.5.1(983)
-#!date = 2026-12-25 01:20
+#!date = 2026-12-25 18:10
 
 [Rule]
 DOMAIN-SUFFIX,api-adservices.apple.com,REJECT
 DOMAIN-SUFFIX,iadsdk.apple.com,REJECT
+# Apple akadns变体补直连(2026-12-25今日记录审计12条漏走代理)
+DOMAIN-SUFFIX,apple.com.akadns.net,DIRECT
+DOMAIN-SUFFIX,itunes-apple.com.akadns.net,DIRECT
+DOMAIN-SUFFIX,idms-apple.com.akadns.net,DIRECT
+DOMAIN-SUFFIX,push-apple.com.akadns.net,DIRECT
+DOMAIN,api.smoot.apple.cn,DIRECT
 DOMAIN-SUFFIX,apple.com,DIRECT
 DOMAIN-SUFFIX,apple.com.cn,DIRECT
 DOMAIN-SUFFIX,icloud.com,DIRECT
