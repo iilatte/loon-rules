@@ -4,7 +4,7 @@
 #!icon = https://cdn.jsdelivr.net/gh/luestr/IconResource@main/App_icon/120px/CoolApk.png
 #!tag = 去广告
 #!loon_version = 3.5.1(983)
-#!date = 2026-12-25 10:25
+#!date = 2026-12-25 12:50
 
 [Rule]
 # 广告SDK域名拦截在广告联盟拦截 by Jarvis 插件统一一份,本插件只做内容过滤
@@ -18,8 +18,8 @@ AND,((DOMAIN,api.coolapk.com),(PROTOCOL,UDP),(DEST-PORT,443)),REJECT
 response if ${url} ~= /^https:\/\/api\.coolapk\.com\/v6\/feed\/detail(\?|$)/i then response.json.jq(`if (.data|type)=="object" then .data.detailSponsorCard = [] | .data.include_goods = [] | .data.include_goods_ids = [] | (if (.data.hotReplyRows|type)=="array" then .data.hotReplyRows |= map(select(.id?)) else . end) | (if (.data.topReplyRows|type)=="array" then .data.topReplyRows |= map(select(.id?)) else . end) else . end`)
 request if ${url} ~= /^https:\/\/api\.coolapk\.com\/v6\/search\?([^#]*&)?type=hotSearch(&|$)/i then reject_dict(200)
 
-# 开屏实体945:放宽API版本(v6->v数字),兼容entityId字符串与嵌套entities,保留944热搜/6390首页Tab不动;2026-12-25老大冷启动仍见开屏而init改写已命中,疑缓存旧开屏或实体改名,再删标题/模板含splash/开屏的实体兜底
-response if ${url} ~= /^https:\/\/api\.coolapk\.com\/v\d+\/main\/init([/?]|$)/i then response.json.jq(`if (.data|type)=="array" then .data |= map(select((type!="object") or ((((.entityId? // "")|tostring) != "945") and ((((.title? // .entityTitle? // .template? // "")|tostring)|test("splash|开屏";"i"))|not))) | if (type=="object" and (.entities|type)=="array") then .entities |= map(select((type!="object") or ((((.entityId? // "")|tostring) != "945") and ((((.title? // .entityTitle? // .template? // "")|tostring)|test("splash|开屏";"i"))|not)))) else . end) else . end`)
+# 开屏实体945:2026-12-25 11:15 init改写+脚本已命中、穿山甲优量汇已拒绝,12:42再开无酷安网络记录仍见开屏=本地缓存;递归删任意层级945/标题模板含splash开屏实体(data为对象嵌套entities也覆盖),init与indexV8双接口,保留944热搜/6390首页Tab
+response if ${url} ~= /^https:\/\/api\.coolapk\.com\/v\d+\/(main\/init|main\/indexV8)([/?]|$)/i then response.json.jq(`walk(if type=="array" then map(select((type!="object") or ((((.entityId? // "")|tostring) != "945") and ((((.title? // .entityTitle? // .template? // "")|tostring)|test("splash|开屏";"i"))|not)))) else . end)`)
 # 广告接口:jq清空data回有效结构覆盖缓存,不reject空对象(空对象会保留本地已缓存开屏,值得买已实证)
 response if ${url} ~= /^https:\/\/api\.coolapk\.com\/v\d+\/(ad|advertisement)\//i then response.json.jq(`if (.data|type)=="array" then .data=[] elif (.data|type)=="object" then .data={} else . end`)
 
