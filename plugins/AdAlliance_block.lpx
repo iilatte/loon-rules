@@ -3,7 +3,7 @@
 #!author = Jarvis
 #!icon = https://cdn.jsdelivr.net/gh/Orz-3/mini@master/Color/Adblock.png
 #!tag = 去广告
-#!date = 2026-12-25 18:10
+#!date = 2026-12-27 12:15
 
 [Rule]
 DOMAIN-SUFFIX,pangolin-sdk-toutiao.com,REJECT
@@ -82,6 +82,12 @@ DOMAIN,ogads-pa.googleapis.com,REJECT
 DOMAIN-SUFFIX,szmg.qq.com,REJECT
 DOMAIN-SUFFIX,adx-cn.anythinktech.com,REJECT
 DOMAIN-SUFFIX,sdk.1rtb.net,REJECT
+
+# 2026-12-27中午日志新漏放行精确拦:小红书新广告图域+广告SDK小域
+DOMAIN,ads-img-al.xhscdn.com,REJECT
+DOMAIN,bridgeads.massx.com,REJECT
+DOMAIN,iadsdk.qtlcdn.com,REJECT
+DOMAIN,tracker.yiweiads.cn,REJECT
 
 [Rewrite]
 # 什么值得买开屏:双域名双路径。不能reject空对象——App解析不到有效配置会保留本地已缓存开屏百分百复现;须回有效结构把广告日期推到2030并关展示,覆盖缓存(blackmatrix7成熟脚本同法)
