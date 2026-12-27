@@ -2,11 +2,16 @@
 #!desc = 只拦公众号/服务号文章内流量主广告、商品推广卡片和搜索推荐。解密仅mp.weixin.qq.com一个域名,无远程脚本。不碰聊天/支付/视频/朋友圈域名。朋友圈与订阅号列表广告走微信私有加密协议,本插件拦不了。老大2026-12-27确认启用。服务号与公众号文章同走mp.weixin.qq.com文章接口,一并覆盖;服务号模板消息/聊天/支付不走此接口,不受影响。
 #!author = Jarvis
 #!tag = 去广告
-#!date = 2026-12-28 00:40
+#!date = 2026-12-28 00:56
+
+[Rule]
+# 文章域名精确拒QUIC/UDP443逼降级TCP:快速连接全开下QUIC绕过MitM改写(日志getappmsgad 0条),只此一个域名不碰聊天支付朋友圈
+AND,((DOMAIN,mp.weixin.qq.com),(PROTOCOL,QUIC)),REJECT
+AND,((DOMAIN,mp.weixin.qq.com),(PROTOCOL,UDP),(DEST-PORT,443)),REJECT
 
 [Rewrite]
-# 公众号文章下方流量主广告(fmz200 blockAds 2026-12-27原文同法:响应体替换advertisement标记)
-response if ${url} ~= /^https?:\/\/mp\.weixin\.qq\.com\/mp\/getappmsgad/i then response.body.replace(/advertisement/, "fmz200")
+# 公众号文章下方流量主广告(Zeaphyou 2026-12-09最新版同法:广告接口直接返回空对象)
+request if ${url} ~= /^https?:\/\/mp\.weixin\.qq\.com\/mp\/getappmsgad/i then reject_dict(200)
 # 公众号去除商品推广(fmz200原文同法,日志已命中拒绝)
 request if ${url} ~= /^https?:\/\/mp\.weixin\.qq\.com\/mp\/cps_product_info\?action/i then reject_dict(200)
 # 搜索推荐词(墨鱼去开屏模块同法返回空对象)
