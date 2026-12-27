@@ -88,6 +88,7 @@ DOMAIN,ads-img-al.xhscdn.com,REJECT
 DOMAIN,bridgeads.massx.com,REJECT
 DOMAIN,iadsdk.qtlcdn.com,REJECT
 DOMAIN,tracker.yiweiads.cn,REJECT
+DOMAIN,ads-vp5.xhscdn.com,REJECT
 
 [Rewrite]
 # 什么值得买开屏:双域名双路径。不能reject空对象——App解析不到有效配置会保留本地已缓存开屏百分百复现;须回有效结构把广告日期推到2030并关展示,覆盖缓存(blackmatrix7成熟脚本同法)
