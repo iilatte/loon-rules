@@ -3,7 +3,7 @@
 #!author = Jarvis
 #!icon = https://cdn.jsdelivr.net/gh/Orz-3/mini@master/Color/Adblock.png
 #!tag = 去广告
-#!date = 2026-12-27 12:15
+#!date = 2026-12-27 23:48
 
 [Rule]
 DOMAIN-SUFFIX,pangolin-sdk-toutiao.com,REJECT
@@ -89,6 +89,25 @@ DOMAIN,bridgeads.massx.com,REJECT
 DOMAIN,iadsdk.qtlcdn.com,REJECT
 DOMAIN,tracker.yiweiads.cn,REJECT
 DOMAIN,ads-vp5.xhscdn.com,REJECT
+
+# 2026-12-27参考FMZ200/BlackMatrix7挑常用应用精确广告域(不整包/不解密/不脚本,正常内容域不动)
+# 小红书广告图/视频变体+广告接口
+DOMAIN,ads-img-qc.xhscdn.com,REJECT
+DOMAIN,ads-video-al.xhscdn.com,REJECT
+DOMAIN,ads-video-qc.xhscdn.com,REJECT
+DOMAIN,t-ads.xiaohongshu.com,REJECT
+# 字节广告投放变体:ads+normal组合覆盖ads5-normal-lf等后续变体,内容接口不带此组合
+AND,((DOMAIN-KEYWORD,ads),(DOMAIN-KEYWORD,normal),(DOMAIN-SUFFIX,zijieapi.com)),REJECT
+DOMAIN,ad.zijieapi.com,REJECT
+# 京东广告投放域(两家互证bdsp/kepler;商品/图片/价格域不动)
+DOMAIN-SUFFIX,bdsp.x.jd.com,REJECT
+DOMAIN-SUFFIX,kepler.jd.com,REJECT
+DOMAIN-SUFFIX,keplerapi.jd.com,REJECT
+DOMAIN-SUFFIX,jzt.jd.com,REJECT
+# 值得买统计/Keep广告/高德广告精确域
+DOMAIN-SUFFIX,res-ga.smzdm.com,REJECT
+DOMAIN,kad.gotokeep.com,REJECT
+DOMAIN-SUFFIX,optimus-ads.amap.com,REJECT
 
 [Rewrite]
 # 什么值得买开屏:双域名双路径。不能reject空对象——App解析不到有效配置会保留本地已缓存开屏百分百复现;须回有效结构把广告日期推到2030并关展示,覆盖缓存(blackmatrix7成熟脚本同法)
