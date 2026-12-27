@@ -1,0 +1,14 @@
+#!name = 微信公众号文章去广告 by Jarvis
+#!desc = 只拦公众号/服务号文章内流量主广告与商品推广卡片。解密仅mp.weixin.qq.com一个域名,无远程脚本,本地映射返回空对象。不碰聊天/支付/视频/朋友圈域名。朋友圈与订阅号列表广告走微信私有加密协议,本插件拦不了。老大2026-12-27确认启用,主配置MitM精确放行mp.weixin.qq.com,其余微信子域仍排除不解密。服务号与公众号文章同走mp.weixin.qq.com文章接口,一并覆盖;服务号模板消息/聊天/支付不走此接口,不受影响。
+#!author = Jarvis
+#!tag = 去广告
+#!date = 2026-12-27 23:59
+
+[Rewrite]
+# 文章流量主广告接口返回空对象(fmz200/Zeaphyou同法,无脚本)
+request if ${url} ~= /^https:\/\/mp\.weixin\.qq\.com\/mp\/getappmsgad([/?]|$)/i then reject_dict(200)
+# 商品返佣推广卡片(带action参数)
+request if ${url} ~= /^https:\/\/mp\.weixin\.qq\.com\/mp\/cps_product_info\?[^#]*action=/i then reject_dict(200)
+
+[MitM]
+hostname = mp.weixin.qq.com

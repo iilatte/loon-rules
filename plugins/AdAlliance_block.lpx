@@ -3,7 +3,7 @@
 #!author = Jarvis
 #!icon = https://cdn.jsdelivr.net/gh/Orz-3/mini@master/Color/Adblock.png
 #!tag = 去广告
-#!date = 2026-12-27 23:48
+#!date = 2026-12-28 00:01
 
 [Rule]
 DOMAIN-SUFFIX,pangolin-sdk-toutiao.com,REJECT
@@ -108,6 +108,61 @@ DOMAIN-SUFFIX,jzt.jd.com,REJECT
 DOMAIN-SUFFIX,res-ga.smzdm.com,REJECT
 DOMAIN,kad.gotokeep.com,REJECT
 DOMAIN-SUFFIX,optimus-ads.amap.com,REJECT
+
+# 2026-12-28反复查FMZ200/BlackMatrix7遗漏A/B级精确广告域(不整包,正常内容域不动)
+DOMAIN-SUFFIX,click.tz.simba.taobao.com,REJECT
+DOMAIN-SUFFIX,dsp.simba.taobao.com,REJECT
+DOMAIN-SUFFIX,fav.simba.taobao.com,REJECT
+DOMAIN-SUFFIX,m.simba.taobao.com,REJECT
+DOMAIN-SUFFIX,mclick.simba.taobao.com,REJECT
+DOMAIN-SUFFIX,redirect.simba.taobao.com,REJECT
+DOMAIN-SUFFIX,srd.simba.taobao.com,REJECT
+DOMAIN-SUFFIX,tunion-api.m.taobao.com,REJECT
+DOMAIN-SUFFIX,c-nfa.jd.com,REJECT
+DOMAIN-SUFFIX,cm.jd.com,REJECT
+DOMAIN-SUFFIX,du.jd.com,REJECT
+DOMAIN-SUFFIX,img-x.jd.com,REJECT
+DOMAIN-SUFFIX,adiu.amap.com,REJECT
+DOMAIN-SUFFIX,dualstack-logs.amap.com,REJECT
+DOMAIN-SUFFIX,logs.amap.com,REJECT
+DOMAIN-SUFFIX,e.kuaishou.com,REJECT
+DOMAIN-SUFFIX,mads.meituan.com,REJECT
+DOMAIN-SUFFIX,adimg.uve.weibo.com,REJECT
+DOMAIN-SUFFIX,click.uve.weibo.com,REJECT
+DOMAIN-SUFFIX,fastimage.uve.weibo.com,REJECT
+DOMAIN-SUFFIX,sdkapp.uve.weibo.com,REJECT
+DOMAIN-SUFFIX,sax.sina.com.cn,REJECT
+DOMAIN-SUFFIX,cpro.baidu.cn,REJECT
+DOMAIN-SUFFIX,cpro.baidu.com,REJECT
+DOMAIN-SUFFIX,cpro.zhidao.baidu.com,REJECT
+DOMAIN-SUFFIX,cpro2.baidu.com,REJECT
+DOMAIN-SUFFIX,pos.baidu.com,REJECT
+DOMAIN-SUFFIX,dm.bytedance.com,REJECT
+DOMAIN-SUFFIX,dm.pstatp.com,REJECT
+DOMAIN-SUFFIX,dm.toutiao.com,REJECT
+DOMAIN-SUFFIX,dsp.toutiao.com,REJECT
+DOMAIN-SUFFIX,pgdt.gtimg.com,REJECT
+DOMAIN-SUFFIX,click.mz.simba.taobao.com,REJECT
+DOMAIN-SUFFIX,click.simba.taobao.com,REJECT
+DOMAIN-SUFFIX,simba.m.taobao.com,REJECT
+DOMAIN-SUFFIX,stat.simba.taobao.com,REJECT
+DOMAIN-SUFFIX,textlink.simba.taobao.com,REJECT
+DOMAIN-SUFFIX,tns.simba.taobao.com,REJECT
+DOMAIN,bootpreload.uve.weibo.com,REJECT
+DOMAIN,datacollection.uve.weibo.com,REJECT
+DOMAIN,tmead.y.qq.com,REJECT
+DOMAIN,tmeadbak.y.qq.com,REJECT
+DOMAIN,tmeadcomm.y.qq.com,REJECT
+DOMAIN-SUFFIX,ads-img-bak.xhscdn.com,REJECT
+DOMAIN,t-dsp.pinduoduo.com,REJECT
+DOMAIN,video-dsp.pddpic.com,REJECT
+DOMAIN,sugar.zhihu.com,REJECT
+DOMAIN-SUFFIX,cupid.iqiyi.com,REJECT
+DOMAIN,t7z.cupid.ptqy.gitv.tv,REJECT
+DOMAIN-SUFFIX,iad.g.163.com,REJECT
+DOMAIN-SUFFIX,ad.ximalaya.com,REJECT
+DOMAIN-SUFFIX,img.auction-ads.wpscdn.cn,REJECT
+DOMAIN-SUFFIX,minfo.wps.cn,REJECT
 
 [Rewrite]
 # 什么值得买开屏:双域名双路径。不能reject空对象——App解析不到有效配置会保留本地已缓存开屏百分百复现;须回有效结构把广告日期推到2030并关展示,覆盖缓存(blackmatrix7成熟脚本同法)
