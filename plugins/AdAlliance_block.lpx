@@ -3,7 +3,7 @@
 #!author = Jarvis
 #!icon = https://cdn.jsdelivr.net/gh/Orz-3/mini@master/Color/Adblock.png
 #!tag = 去广告
-#!date = 2026-12-28 23:15
+#!date = 2026-12-29 01:30
 
 [Rule]
 DOMAIN-SUFFIX,pangolin-sdk-toutiao.com,REJECT
@@ -99,10 +99,8 @@ DOMAIN,t-ads.xiaohongshu.com,REJECT
 # 字节广告投放变体:ads+normal组合覆盖ads5-normal-lf等后续变体,内容接口不带此组合
 AND,((DOMAIN-KEYWORD,ads),(DOMAIN-KEYWORD,normal),(DOMAIN-SUFFIX,zijieapi.com)),REJECT
 DOMAIN,ad.zijieapi.com,REJECT
-# 京东广告投放域(两家互证bdsp/kepler;商品/图片/价格域不动)
+# 京东广告投放域(bdsp/jzt;kepler是京东联盟跳转唤起域2026-12-29移除误伤,商品/图片/价格域不动)
 DOMAIN-SUFFIX,bdsp.x.jd.com,REJECT
-DOMAIN-SUFFIX,kepler.jd.com,REJECT
-DOMAIN-SUFFIX,keplerapi.jd.com,REJECT
 DOMAIN-SUFFIX,jzt.jd.com,REJECT
 # 值得买统计/Keep广告/高德广告精确域
 DOMAIN-SUFFIX,res-ga.smzdm.com,REJECT
@@ -113,9 +111,7 @@ DOMAIN-SUFFIX,optimus-ads.amap.com,REJECT
 DOMAIN-SUFFIX,click.tz.simba.taobao.com,REJECT
 DOMAIN-SUFFIX,dsp.simba.taobao.com,REJECT
 DOMAIN-SUFFIX,fav.simba.taobao.com,REJECT
-DOMAIN-SUFFIX,m.simba.taobao.com,REJECT
 DOMAIN-SUFFIX,mclick.simba.taobao.com,REJECT
-DOMAIN-SUFFIX,redirect.simba.taobao.com,REJECT
 DOMAIN-SUFFIX,srd.simba.taobao.com,REJECT
 DOMAIN-SUFFIX,tunion-api.m.taobao.com,REJECT
 DOMAIN-SUFFIX,c-nfa.jd.com,REJECT
