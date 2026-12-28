@@ -3,7 +3,7 @@
 #!author = Jarvis
 #!icon = https://cdn.jsdelivr.net/gh/Orz-3/mini@master/Color/Adblock.png
 #!tag = 去广告
-#!date = 2026-12-28 00:01
+#!date = 2026-12-28 23:15
 
 [Rule]
 DOMAIN-SUFFIX,pangolin-sdk-toutiao.com,REJECT
@@ -163,6 +163,10 @@ DOMAIN-SUFFIX,iad.g.163.com,REJECT
 DOMAIN-SUFFIX,ad.ximalaya.com,REJECT
 DOMAIN-SUFFIX,img.auction-ads.wpscdn.cn,REJECT
 DOMAIN-SUFFIX,minfo.wps.cn,REJECT
+
+# 2026-12-28晚间日志新漏放行精确拦:苹果广告SDK换akadns/cdngslb后缀绕过iadsdk.apple.com拒绝,关键词覆盖全部变体;携程广告投放域
+DOMAIN-KEYWORD,iadsdk,REJECT
+DOMAIN,ma-adx.ctrip.com,REJECT
 
 [Rewrite]
 # 什么值得买开屏:双域名双路径。不能reject空对象——App解析不到有效配置会保留本地已缓存开屏百分百复现;须回有效结构把广告日期推到2030并关展示,覆盖缓存(blackmatrix7成熟脚本同法)
