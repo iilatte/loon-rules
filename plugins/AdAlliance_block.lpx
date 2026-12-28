@@ -6,6 +6,12 @@
 #!date = 2026-12-29 01:30
 
 [Rule]
+# 跳转唤起放行:百川SDK唤起淘宝/京东联盟组件,2026-12-29值得买直达白屏误伤修复
+DOMAIN,baichuan-sdk.alicdn.com,DIRECT
+DOMAIN,userlink.alicdn.com,DIRECT
+DOMAIN,dg.k.jd.com,DIRECT
+DOMAIN-SUFFIX,click.simba.taobao.com,DIRECT
+DOMAIN-SUFFIX,mclick.simba.taobao.com,DIRECT
 DOMAIN-SUFFIX,pangolin-sdk-toutiao.com,REJECT
 DOMAIN-SUFFIX,pangolin-sdk-toutiao-b.com,REJECT
 DOMAIN-SUFFIX,pangolin-sdk-toutiao1.com,REJECT
@@ -57,14 +63,12 @@ DOMAIN,dns.alidns.com,REJECT
 # 广告投放域排直连整域前精确拦,防影子放行
 DOMAIN-SUFFIX,e.qq.com,REJECT
 # 阿里深链/广告配置通道精确拦(2026-12-25酷安冷启动实测直连成功7089字节,排alicdn整域直连前)
-DOMAIN,userlink.alicdn.com,REJECT
 # 今日记录审计漏放行精确拦(2026-12-25):统计/广告小域+invalid.invalid的STUN探测永不可能成功省代理开销
 DOMAIN,invalid.invalid,REJECT
 DOMAIN,ad.3.cn,REJECT
 DOMAIN,adashx.ut.amap.com,REJECT
 DOMAIN-SUFFIX,clarity.ms,REJECT
 DOMAIN,whos.amung.us,REJECT
-DOMAIN,dg.k.jd.com,REJECT
 DOMAIN,dgstatic.jd.com,REJECT
 DOMAIN,tnc3-alisc1.zijieapi.com,REJECT
 DOMAIN,mssdk.volces.com,REJECT
@@ -111,7 +115,6 @@ DOMAIN-SUFFIX,optimus-ads.amap.com,REJECT
 DOMAIN-SUFFIX,click.tz.simba.taobao.com,REJECT
 DOMAIN-SUFFIX,dsp.simba.taobao.com,REJECT
 DOMAIN-SUFFIX,fav.simba.taobao.com,REJECT
-DOMAIN-SUFFIX,mclick.simba.taobao.com,REJECT
 DOMAIN-SUFFIX,srd.simba.taobao.com,REJECT
 DOMAIN-SUFFIX,tunion-api.m.taobao.com,REJECT
 DOMAIN-SUFFIX,c-nfa.jd.com,REJECT
@@ -139,7 +142,6 @@ DOMAIN-SUFFIX,dm.toutiao.com,REJECT
 DOMAIN-SUFFIX,dsp.toutiao.com,REJECT
 DOMAIN-SUFFIX,pgdt.gtimg.com,REJECT
 DOMAIN-SUFFIX,click.mz.simba.taobao.com,REJECT
-DOMAIN-SUFFIX,click.simba.taobao.com,REJECT
 DOMAIN-SUFFIX,simba.m.taobao.com,REJECT
 DOMAIN-SUFFIX,stat.simba.taobao.com,REJECT
 DOMAIN-SUFFIX,textlink.simba.taobao.com,REJECT
