@@ -8,6 +8,9 @@
 [Rule]
 # 谷歌统计精确拒绝:解析到国内IP被GEOIP直连放行,2026-12-31晚间日志完成3条
 DOMAIN,www.google-analytics.com,REJECT
+# 广告域名精确拒绝:领英广告像素与谷歌广告服务解析到国内IP被GEOIP直连放行,2027-01-02晚间日志分别完成2条和1条
+DOMAIN,px.ads.linkedin.com,REJECT
+DOMAIN,www.googleadservices.com,REJECT
 # 跳转唤起放行:百川SDK唤起淘宝/京东联盟组件,2026-12-29值得买直达白屏误伤修复
 DOMAIN,baichuan-sdk.alicdn.com,DIRECT
 DOMAIN,userlink.alicdn.com,DIRECT
